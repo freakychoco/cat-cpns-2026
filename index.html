@@ -243,6 +243,41 @@
     @media(max-width:850px){.exam-layout{grid-template-columns:1fr}.exam-sidebar{position:static}.question-grid{grid-template-columns:repeat(10,minmax(0,1fr));max-height:220px}}
     @media(max-width:560px){.exam-page{padding:17px 0 40px}.exam-heading{align-items:flex-start;flex-direction:column}.exam-toolbar{width:100%;justify-content:space-between}.timer-chip,.exam-counter{padding:9px 11px}.question-grid{grid-template-columns:repeat(8,minmax(0,1fr));max-height:210px}.exam-sidebar{padding:14px}.exam-panel{padding:15px}.exam-bottom{gap:7px}.exam-bottom .btn{min-width:0;flex:1;padding:11px 8px;font-size:12px}.result-scores{grid-template-columns:repeat(2,1fr)}.review-item summary{align-items:flex-start}.result-actions .btn{flex:1}}
 
+
+    /* PUBLIC LEADERBOARD + ADMIN USER MANAGEMENT */
+    .leaderboard-controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:11px;align-items:end;margin-top:16px}
+    .leaderboard-controls label:not(.leaderboard-optin){display:grid;gap:6px;color:#304967;font-size:12px;font-weight:800}
+    .leaderboard-controls input[type=text]{width:100%;min-height:43px;padding:10px 12px;border:1px solid #d7e1ed;border-radius:10px;background:#fff;color:#172b45;font:inherit;font-size:14px}
+    .leaderboard-optin{display:flex;align-items:center;gap:8px;min-height:43px;color:#304967;font-size:12px;font-weight:750;white-space:nowrap}
+    .leaderboard-optin input{width:18px;height:18px;accent-color:#174b91}
+    .leaderboard-feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.5}
+    .leaderboard-feedback.show{display:block}
+    .leaderboard-feedback.error{background:#fff0f0;color:#9b2929}
+    .leaderboard-feedback.success{background:#eaf8ef;color:#17653a}
+    .leaderboard-list{display:grid;gap:8px;margin-top:14px}
+    .leaderboard-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 12px;border:1px solid #e5ebf3;border-radius:11px;background:#fbfcfe}
+    .leaderboard-rank{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#edf4ff;color:#174b91;font-weight:900;font-size:12px}
+    .leaderboard-name{font-size:13px;font-weight:800;color:#24466f;overflow-wrap:anywhere}
+    .leaderboard-breakdown{font-size:10px;color:#7a899d;margin-top:4px;line-height:1.4}
+    .leaderboard-total{font-size:14px;font-weight:900;color:#174b91;white-space:nowrap}
+    .admin-platform-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}
+    .admin-platform-stat{padding:13px;border:1px solid #e5ebf3;border-radius:12px;background:#fbfcfe;min-width:0}
+    .admin-platform-stat strong{display:block;color:#174b91;font-size:21px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .admin-platform-stat span{display:block;color:#718198;font-size:11px;font-weight:750;margin-top:4px;line-height:1.4}
+    .admin-users-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:end;margin-top:14px}
+    .admin-users-toolbar label{display:grid;gap:6px;color:#304967;font-size:12px;font-weight:800}
+    .admin-users-toolbar input{width:100%;min-height:43px;padding:10px 12px;border:1px solid #d7e1ed;border-radius:10px;background:#fff;color:#172b45;font:inherit;font-size:14px}
+    .admin-users-list{display:grid;gap:9px;margin-top:14px}
+    .admin-user-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(120px,.8fr) minmax(120px,.8fr) auto;gap:12px;align-items:center;padding:13px;border:1px solid #e5ebf3;border-radius:12px;background:#fff}
+    .admin-user-name{color:#24466f;font-size:13px;font-weight:850;overflow-wrap:anywhere}
+    .admin-user-email,.admin-user-meta{color:#7a899d;font-size:11px;line-height:1.5;overflow-wrap:anywhere;margin-top:3px}
+    .admin-user-metric{color:#526780;font-size:11px;line-height:1.5}
+    .admin-user-metric strong{display:block;color:#24466f;font-size:13px}
+    .admin-user-role{display:inline-flex;padding:5px 8px;border-radius:999px;background:#eef4fc;color:#31577f;font-size:10px;font-weight:850;white-space:nowrap}
+    .admin-user-role.admin{background:#eaf8ef;color:#17653a}
+    @media(max-width:850px){.admin-platform-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-user-row{grid-template-columns:minmax(0,1fr) auto}.admin-user-row .admin-user-metric{grid-row:2}.admin-user-row .admin-user-role{grid-column:2;grid-row:1}}
+    @media(max-width:650px){.leaderboard-controls{grid-template-columns:1fr}.leaderboard-optin{white-space:normal}.leaderboard-controls .btn{width:100%}.admin-users-toolbar{grid-template-columns:1fr}.admin-users-toolbar .btn{width:100%}}
+
   </style>
 </head>
 <body>
@@ -359,6 +394,20 @@
         <article class="dash-card"><h2>TKP</h2><p>45 soal karakteristik pribadi dengan bobot nilai 1–5.</p></article>
         <article class="dash-card wide"><h2>Perkembangan nilai</h2><p>Rata-rata capaian per kategori dari riwayat simulasi dan latihan yang sudah selesai.</p><div id="progressOverview" class="loading-inline">Menghitung perkembangan nilai…</div></article>
         <article class="dash-card wide"><h2>Riwayat latihan dan ujian</h2><div id="recentResults" class="loading-inline">Memuat riwayat ujian…</div></article>
+        <article class="dash-card wide" id="leaderboardCard">
+          <h2>Papan peringkat simulasi CAT</h2>
+          <p>Keikutsertaan bersifat sukarela. Namamu hanya tampil jika kamu mengaktifkan pilihan ini dan menentukan nama tampilan. Email dan identitas akun tidak ditampilkan.</p>
+          <div class="leaderboard-controls">
+            <label for="leaderboardDisplayName">Nama tampilan publik (3–32 karakter)
+              <input id="leaderboardDisplayName" type="text" maxlength="32" placeholder="Contoh: PejuangNIP2026">
+            </label>
+            <label class="leaderboard-optin"><input id="leaderboardOptIn" type="checkbox"> Tampilkan saya di peringkat</label>
+            <button class="btn btn-primary" id="saveLeaderboardSettings" type="button">Simpan pilihan</button>
+          </div>
+          <div id="leaderboardFeedback" class="leaderboard-feedback" role="status"></div>
+          <div id="leaderboardList" class="leaderboard-list"><div class="loading-inline">Memuat papan peringkat…</div></div>
+          <p class="muted-note">Peringkat memakai nilai total terbaik dari simulasi CAT penuh yang sudah selesai. Hasil latihan per kategori tidak dimasukkan.</p>
+        </article>
         <article class="dash-card wide hidden" id="adminPanelCard"><h2>Panel admin</h2><p>Kelola bank soal TWK, TIU, dan TKP. Kunci jawaban dan pembahasan hanya dapat dibuka oleh akun admin.</p><button class="btn btn-primary" id="openAdminPanelButton" type="button">Buka panel admin →</button></article>
         <article class="dash-card wide"><h2>Profil akun</h2><p id="profileDetails">Email akun akan ditampilkan di sini.</p></article>
       </div>
@@ -381,6 +430,25 @@
           <button class="btn btn-primary" id="adminAddQuestionButton" type="button">+ Tambah soal</button>
         </div>
         <div id="adminFeedback" class="admin-feedback" role="status"></div>
+      </section>
+
+      <section class="dash-card" id="adminPlatformCard" style="margin-top:16px">
+        <h2>Statistik platform</h2>
+        <p>Ringkasan pengguna, aktivitas ujian, dan partisipasi papan peringkat.</p>
+        <div id="adminPlatformStats" class="admin-platform-stats"><div class="loading-inline">Memuat statistik platform…</div></div>
+      </section>
+
+      <section class="dash-card" id="adminUsersCard" style="margin-top:16px">
+        <h2>Pengguna terdaftar</h2>
+        <p>Daftar ini hanya dapat dibaca administrator. Email pengguna tidak ditampilkan kepada peserta lain. Pengelolaan status dan penghapusan akun tetap dilakukan melalui Supabase Authentication.</p>
+        <div class="admin-users-toolbar">
+          <label for="adminUsersSearch">Cari nama atau email pengguna
+            <input id="adminUsersSearch" type="search" maxlength="120" placeholder="Cari nama atau email…">
+          </label>
+          <button class="btn btn-outline" id="adminUsersRefreshButton" type="button">Muat ulang pengguna</button>
+        </div>
+        <div id="adminUsersFeedback" class="admin-feedback" role="status"></div>
+        <div id="adminUsersList" class="admin-users-list"><div class="loading-inline">Memuat daftar pengguna…</div></div>
       </section>
 
       <section class="dash-card hidden" id="adminEditorCard" style="margin-top:16px">
@@ -605,6 +673,7 @@
       document.getElementById('adminPanelCard').classList.toggle('hidden', role !== 'Admin');
       document.getElementById('profileDetails').textContent = 'Nama: ' + fullName + ' · Email: ' + email + ' · Status: ' + role;
       loadDashboardData();
+      loadLeaderboardWidget();
     }
     function hideAllAppViews() {
       ['publicView','dashboardView','adminView','examView','resultView'].forEach(id => document.getElementById(id).classList.add('hidden'));
@@ -856,6 +925,67 @@
       select.innerHTML = choices.map(n => `<option value="${n}">${n} soal</option>`).join('');
       if (!choices.includes(Number(select.value))) select.value = String(choices[0] || 10);
       $('practiceHint').textContent = `Tersedia ${maxCount} soal aktif untuk ${category}. Waktu latihan: 2 menit per soal.`;
+    }
+
+    function setLeaderboardFeedback(message, type='success') {
+      const box = $('leaderboardFeedback');
+      box.textContent = message;
+      box.className = 'leaderboard-feedback show ' + type;
+    }
+
+    async function loadLeaderboardWidget() {
+      if (!supabaseClient || !currentSession?.user) return;
+      $('leaderboardList').textContent = 'Memuat papan peringkat…';
+      try {
+        const [settingsResult, leaderboardResult] = await Promise.all([
+          supabaseClient.rpc('get_my_leaderboard_settings'),
+          supabaseClient.rpc('get_public_cat_leaderboard', { p_limit: 10 })
+        ]);
+        if (settingsResult.error) throw settingsResult.error;
+        if (leaderboardResult.error) throw leaderboardResult.error;
+        const settings = settingsResult.data || {};
+        $('leaderboardOptIn').checked = !!settings.opt_in;
+        $('leaderboardDisplayName').value = settings.display_name || '';
+        const entries = Array.isArray(leaderboardResult.data) ? leaderboardResult.data : [];
+        if (!entries.length) {
+          $('leaderboardList').innerHTML = '<div class="loading-inline">Belum ada peserta yang memilih tampil di papan peringkat. Kamu dapat ikut serta secara sukarela.</div>';
+          return;
+        }
+        $('leaderboardList').innerHTML = entries.map(entry => `
+          <div class="leaderboard-row">
+            <span class="leaderboard-rank">#${Number(entry.rank)}</span>
+            <div><div class="leaderboard-name">${escapeHtml(entry.display_name)}</div>
+              <div class="leaderboard-breakdown">TWK ${Number(entry.twk_score || 0).toFixed(0)} · TIU ${Number(entry.tiu_score || 0).toFixed(0)} · TKP ${Number(entry.tkp_score || 0).toFixed(0)}</div>
+            </div>
+            <strong class="leaderboard-total">${Number(entry.total_score || 0).toFixed(0)}</strong>
+          </div>`).join('');
+      } catch (error) {
+        console.warn('Papan peringkat tidak dapat dimuat:', error);
+        $('leaderboardList').innerHTML = `<div class="loading-inline">Papan peringkat belum dapat dimuat. Jalankan SQL 07_admin_users_leaderboard.sql. Detail: ${escapeHtml(error.message || 'Kesalahan koneksi.')}</div>`;
+      }
+    }
+
+    async function saveLeaderboardSettings() {
+      if (!currentSession?.user) return;
+      const button = $('saveLeaderboardSettings');
+      button.disabled = true;
+      button.textContent = 'Menyimpan…';
+      try {
+        const { data, error } = await supabaseClient.rpc('update_my_leaderboard_settings', {
+          p_opt_in: $('leaderboardOptIn').checked,
+          p_display_name: $('leaderboardDisplayName').value.trim() || null
+        });
+        if (error) throw error;
+        setLeaderboardFeedback(data?.opt_in
+          ? 'Pilihan tersimpan. Nama tampilanmu akan muncul setelah ada nilai simulasi CAT penuh yang selesai.'
+          : 'Pilihan tersimpan. Namamu tidak ditampilkan di papan peringkat.', 'success');
+        await loadLeaderboardWidget();
+      } catch (error) {
+        setLeaderboardFeedback(error.message || 'Pilihan papan peringkat gagal disimpan.', 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Simpan pilihan';
+      }
     }
 
     function renderProgressOverview(results, sessionsById) {
@@ -1274,6 +1404,70 @@
       return true;
     }
 
+    function formatAdminDate(value) {
+      if (!value) return 'Belum ada aktivitas';
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+
+    async function loadAdminOverview() {
+      if (!requireAdmin()) return;
+      $('adminPlatformStats').innerHTML = '<div class="loading-inline">Memuat statistik platform…</div>';
+      $('adminUsersList').innerHTML = '<div class="loading-inline">Memuat daftar pengguna…</div>';
+      try {
+        const [statsResult, usersResult] = await Promise.all([
+          supabaseClient.rpc('admin_get_platform_stats'),
+          supabaseClient.rpc('admin_list_users', {
+            p_search: $('adminUsersSearch').value.trim() || null,
+            p_limit: 50,
+            p_offset: 0
+          })
+        ]);
+        if (statsResult.error) throw statsResult.error;
+        if (usersResult.error) throw usersResult.error;
+        const stats = statsResult.data || {};
+        const metrics = [
+          ['Total pengguna', stats.total_users],
+          ['Pengguna baru · 7 hari', stats.new_users_7d],
+          ['Pengguna baru · 30 hari', stats.new_users_30d],
+          ['Simulasi penuh selesai', stats.completed_full_exams],
+          ['Latihan selesai', stats.completed_practice_sessions],
+          ['Rata-rata nilai simulasi', stats.average_full_score ?? '—'],
+          ['Peserta leaderboard', stats.leaderboard_participants],
+          ['Seluruh sesi selesai', stats.completed_sessions]
+        ];
+        $('adminPlatformStats').innerHTML = metrics.map(([label, value]) => `
+          <div class="admin-platform-stat"><strong>${value == null ? '—' : Number.isFinite(Number(value)) ? Number(value).toLocaleString('id-ID', { maximumFractionDigits: 1 }) : escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></div>`).join('');
+        renderAdminUsers(usersResult.data || {});
+        $('adminUsersFeedback').textContent = `Menampilkan ${(usersResult.data?.users || []).length} dari ${Number(usersResult.data?.total || 0)} pengguna. Daftar dibatasi 50 akun per pencarian.`;
+        $('adminUsersFeedback').className = 'admin-feedback show success';
+      } catch (error) {
+        console.error('Ringkasan platform gagal dimuat:', error);
+        $('adminPlatformStats').innerHTML = `<div class="admin-feedback show error">Statistik platform belum dapat dimuat: ${escapeHtml(error.message || 'Jalankan SQL 07.')}</div>`;
+        $('adminUsersList').innerHTML = `<div class="admin-feedback show error">Daftar pengguna belum dapat dimuat: ${escapeHtml(error.message || 'Jalankan SQL 07.')}</div>`;
+        $('adminUsersFeedback').className = 'admin-feedback';
+      }
+    }
+
+    function renderAdminUsers(data) {
+      const users = Array.isArray(data.users) ? data.users : [];
+      if (!users.length) {
+        $('adminUsersList').innerHTML = '<div class="loading-inline">Tidak ada pengguna yang cocok dengan pencarian.</div>';
+        return;
+      }
+      $('adminUsersList').innerHTML = users.map(user => `
+        <article class="admin-user-row">
+          <div>
+            <div class="admin-user-name">${escapeHtml(user.full_name || 'Peserta')}</div>
+            <div class="admin-user-email">${escapeHtml(user.email || 'Email tidak tersedia')}</div>
+            <div class="admin-user-meta">Terdaftar: ${escapeHtml(formatAdminDate(user.created_at))}</div>
+          </div>
+          <div class="admin-user-metric"><strong>${Number(user.completed_results || 0)}</strong>hasil selesai<br><strong>${Number(user.full_exam_count || 0)}</strong>simulasi penuh</div>
+          <div class="admin-user-metric"><strong>${user.best_full_score == null ? '—' : Number(user.best_full_score).toFixed(0)}</strong>nilai terbaik<br><span>Aktivitas: ${escapeHtml(formatAdminDate(user.last_activity_at || user.last_sign_in_at))}</span></div>
+          <span class="admin-user-role ${user.role === 'admin' ? 'admin' : ''}">${user.role === 'admin' ? 'ADMIN' : 'PESERTA'}</span>
+        </article>`).join('');
+    }
+
     async function openAdminPanel() {
       if (!requireAdmin()) return;
       hideAllAppViews();
@@ -1284,7 +1478,7 @@
       $('adminEditorCard').classList.add('hidden');
       clearAdminFeedback();
       window.scrollTo({ top: 0, behavior: 'instant' });
-      await loadAdminQuestions();
+      await Promise.all([loadAdminQuestions(), loadAdminOverview()]);
     }
 
     async function loadAdminQuestions() {
@@ -1479,6 +1673,11 @@
 
     $('openAdminPanelButton').addEventListener('click', openAdminPanel);
     $('adminBackButton').addEventListener('click', showDashboardView);
+    $('saveLeaderboardSettings').addEventListener('click', saveLeaderboardSettings);
+    $('adminUsersRefreshButton').addEventListener('click', loadAdminOverview);
+    $('adminUsersSearch').addEventListener('keydown', event => {
+      if (event.key === 'Enter') loadAdminOverview();
+    });
     $('adminAddQuestionButton').addEventListener('click', () => { clearAdminFeedback(); resetAdminEditor(); });
     $('adminCancelEditorButton').addEventListener('click', () => $('adminEditorCard').classList.add('hidden'));
     $('adminRefreshButton').addEventListener('click', loadAdminQuestions);
