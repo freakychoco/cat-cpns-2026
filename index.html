@@ -318,6 +318,33 @@
     .study-feedback.error{background:#fff0ef;color:#a13b35}
     @media(max-width:720px){.study-tools-grid{grid-template-columns:1fr}.study-panel{padding:14px}.study-goal-form .btn{width:100%}}
 
+
+    /* AI TUTOR */
+    .tutor-card{border:1px solid #dce7f5;background:linear-gradient(145deg,#fff,#f8fbff)}
+    .tutor-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+    .tutor-badge{display:inline-flex;align-items:center;gap:7px;background:#eaf2ff;color:#174b91;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:850}
+    .tutor-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .tutor-actions button{margin:0;padding:8px 11px;font-size:12px}
+    .tutor-prompts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+    .tutor-prompts button{padding:8px 10px;margin:0;border:1px solid #d7e3f1;background:#fff;color:#31577f;font-size:11px;font-weight:750}
+    .tutor-messages{display:grid;gap:12px;max-height:440px;overflow-y:auto;padding:14px;border:1px solid #e2eaf3;border-radius:14px;background:#f7f9fc;scroll-behavior:smooth}
+    .tutor-message{display:grid;gap:5px;max-width:min(88%,740px)}
+    .tutor-message.user{justify-self:end}
+    .tutor-message.assistant{justify-self:start}
+    .tutor-message-label{font-size:10px;font-weight:850;color:#718198}
+    .tutor-message.user .tutor-message-label{text-align:right}
+    .tutor-bubble{padding:11px 13px;border-radius:13px;background:#fff;border:1px solid #e1e8f1;color:#29435f;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+    .tutor-message.user .tutor-bubble{background:#174b91;color:#fff;border-color:#174b91;border-bottom-right-radius:4px}
+    .tutor-message.assistant .tutor-bubble{border-bottom-left-radius:4px}
+    .tutor-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:end;margin-top:12px}
+    .tutor-form textarea{width:100%;min-height:54px;max-height:160px;resize:vertical;padding:12px;border:1px solid #d7e1ed;border-radius:12px;background:#fff;color:#172b45;font:inherit;font-size:14px;line-height:1.5}
+    .tutor-form button{min-height:50px;white-space:nowrap}
+    .tutor-feedback{display:none;margin-top:9px;padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.55;background:#eef5ff;color:#244e80}
+    .tutor-feedback.show{display:block}
+    .tutor-feedback.error{background:#fff0ef;color:#a13b35}
+    .tutor-note{font-size:11px;color:#7a899d;line-height:1.55;margin-top:10px}
+    @media(max-width:600px){.tutor-messages{max-height:52vh;padding:10px}.tutor-message{max-width:96%}.tutor-form{grid-template-columns:1fr}.tutor-form button{width:100%}.tutor-actions{width:100%}.tutor-actions button{flex:1}}
+
   </style>
 </head>
 <body>
@@ -465,6 +492,34 @@
           </div>
         </article>
 
+        <article class="dash-card wide tutor-card" id="aiTutorCard">
+          <div class="tutor-head">
+            <div>
+              <span class="tutor-badge">✦ AI TUTOR CPNS</span>
+              <h2 style="margin-top:10px">Belajar ditemani tutor AI</h2>
+              <p>Tanyakan materi TWK, minta langkah hitung TIU, atau bahas strategi memilih jawaban TKP. Tutor akan menjelaskan dengan bahasa sederhana.</p>
+            </div>
+            <div class="tutor-actions">
+              <button class="btn btn-outline" id="clearTutorButton" type="button">Bersihkan chat</button>
+            </div>
+          </div>
+          <div class="tutor-prompts" id="tutorPromptList" aria-label="Contoh pertanyaan">
+            <button class="btn btn-outline" type="button" data-tutor-prompt="Ajari saya cara mengerjakan deret angka TIU dari dasar, beserta contoh dan langkahnya.">Deret angka TIU</button>
+            <button class="btn btn-outline" type="button" data-tutor-prompt="Jelaskan cara menghitung persentase untuk soal TIU dan berikan contoh bertahap.">Rumus persentase</button>
+            <button class="btn btn-outline" type="button" data-tutor-prompt="Apa perbedaan Pancasila sebagai dasar negara dan UUD 1945 sebagai konstitusi? Jelaskan untuk persiapan TWK.">Materi TWK</button>
+            <button class="btn btn-outline" type="button" data-tutor-prompt="Bagaimana cara menilai pilihan jawaban terbaik pada soal TKP yang memakai skor 1 sampai 5? Beri contoh.">Strategi TKP</button>
+          </div>
+          <div class="tutor-messages" id="tutorMessages" aria-live="polite" aria-label="Percakapan dengan AI Tutor">
+            <div class="tutor-message assistant"><span class="tutor-message-label">AI Tutor</span><div class="tutor-bubble">Halo! Saya tutor belajar CPNS kamu. Kirim soal atau sebutkan materi yang ingin dipahami. Untuk TIU, saya akan menuliskan rumus dan langkah hitungnya.</div></div>
+          </div>
+          <form class="tutor-form" id="tutorForm">
+            <label class="hidden" for="tutorInput">Pertanyaan untuk AI Tutor</label>
+            <textarea id="tutorInput" maxlength="1200" rows="2" placeholder="Tulis pertanyaan atau tempel soal di sini…" required></textarea>
+            <button class="btn btn-primary" id="tutorSendButton" type="submit">Kirim pertanyaan →</button>
+          </form>
+          <div class="tutor-feedback" id="tutorFeedback" role="status" aria-live="polite"></div>
+          <p class="tutor-note">Batas awal 20 pertanyaan per akun per hari. Isi percakapan hanya dipakai untuk membalas sesi chat dan tidak disimpan ke tabel database aplikasi. Jawaban AI tetap perlu diperiksa, terutama untuk aturan seleksi terbaru. Kuota AI gratis Cloudflare juga berlaku untuk seluruh project.</p>
+        </article>
         <article class="dash-card wide"><h2>Riwayat latihan dan ujian</h2><div id="recentResults" class="loading-inline">Memuat riwayat ujian…</div></article>
         <article class="dash-card wide" id="leaderboardCard">
           <h2>Papan peringkat simulasi CAT</h2>
@@ -1865,6 +1920,108 @@
         showAdminFeedback('Status soal gagal diubah: ' + (error.message || 'Periksa hak akses admin.'), 'error');
       }
     }
+
+
+    // ------------------------------------------------------------
+    // AI TUTOR - memakai Pages Function /api/tutor dan sesi Supabase
+    // ------------------------------------------------------------
+    let tutorConversationHistory = [];
+    let tutorIsSending = false;
+
+    function setTutorFeedback(message, isError = false) {
+      const box = $('tutorFeedback');
+      box.textContent = message || '';
+      box.className = 'tutor-feedback' + (message ? ' show' : '') + (isError ? ' error' : '');
+    }
+
+    function appendTutorMessage(role, content) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'tutor-message ' + (role === 'user' ? 'user' : 'assistant');
+      const label = document.createElement('span');
+      label.className = 'tutor-message-label';
+      label.textContent = role === 'user' ? 'Kamu' : 'AI Tutor';
+      const bubble = document.createElement('div');
+      bubble.className = 'tutor-bubble';
+      // textContent mencegah HTML dari jawaban AI dijalankan sebagai markup.
+      bubble.textContent = content;
+      wrapper.append(label, bubble);
+      $('tutorMessages').appendChild(wrapper);
+      $('tutorMessages').scrollTop = $('tutorMessages').scrollHeight;
+    }
+
+    async function sendTutorQuestion(text) {
+      const message = String(text || '').trim();
+      if (!message || tutorIsSending) return;
+      if (message.length > 1200) {
+        setTutorFeedback('Pertanyaan terlalu panjang. Maksimal 1.200 karakter.', true);
+        return;
+      }
+      if (!supabaseClient) {
+        setTutorFeedback('Koneksi akun belum siap. Muat ulang halaman lalu login kembali.', true);
+        return;
+      }
+
+      tutorIsSending = true;
+      $('tutorSendButton').disabled = true;
+      $('tutorSendButton').textContent = 'Sedang menjawab…';
+      document.querySelectorAll('[data-tutor-prompt]').forEach(button => button.disabled = true);
+      $('tutorInput').disabled = true;
+      setTutorFeedback('AI Tutor sedang menyiapkan penjelasan. Mohon tunggu…');
+      appendTutorMessage('user', message);
+
+      try {
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error || !data?.session?.access_token) {
+          throw new Error('Sesi login tidak ditemukan. Silakan keluar lalu login kembali.');
+        }
+        const history = tutorConversationHistory.slice(-8);
+        const response = await fetch('/api/tutor', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + data.session.access_token
+          },
+          body: JSON.stringify({ message, history })
+        });
+        let payload = {};
+        try { payload = await response.json(); } catch { /* respons bukan JSON */ }
+        if (!response.ok) throw new Error(payload.error || `AI Tutor gagal merespons (HTTP ${response.status}).`);
+        if (!payload.answer) throw new Error('Jawaban AI kosong. Silakan coba lagi.');
+
+        tutorConversationHistory.push({ role: 'user', content: message });
+        tutorConversationHistory.push({ role: 'assistant', content: payload.answer });
+        tutorConversationHistory = tutorConversationHistory.slice(-8);
+        appendTutorMessage('assistant', payload.answer);
+        const remaining = Number(payload.remainingToday);
+        setTutorFeedback(Number.isFinite(remaining) ? `Jawaban selesai. Sisa kuota akun hari ini: ${remaining} pertanyaan.` : 'Jawaban selesai.');
+        $('tutorInput').value = '';
+      } catch (error) {
+        console.error('AI Tutor request failed:', error);
+        setTutorFeedback(error.message || 'AI Tutor belum dapat menjawab. Coba lagi nanti.', true);
+      } finally {
+        tutorIsSending = false;
+        $('tutorSendButton').disabled = false;
+        $('tutorSendButton').textContent = 'Kirim pertanyaan →';
+        $('tutorInput').disabled = false;
+        document.querySelectorAll('[data-tutor-prompt]').forEach(button => button.disabled = false);
+      }
+    }
+
+    $('tutorForm').addEventListener('submit', event => {
+      event.preventDefault();
+      sendTutorQuestion($('tutorInput').value);
+    });
+    $('tutorPromptList').addEventListener('click', event => {
+      const button = event.target.closest('[data-tutor-prompt]');
+      if (button) sendTutorQuestion(button.dataset.tutorPrompt);
+    });
+    $('clearTutorButton').addEventListener('click', () => {
+      if (tutorIsSending) return;
+      tutorConversationHistory = [];
+      $('tutorMessages').innerHTML = '';
+      appendTutorMessage('assistant', 'Percakapan baru dimulai. Silakan tanyakan materi TWK, TIU, atau TKP yang ingin kamu pelajari.');
+      setTutorFeedback('Riwayat percakapan di sesi ini sudah dibersihkan.');
+    });
 
     $('openAdminPanelButton').addEventListener('click', openAdminPanel);
     $('adminBackButton').addEventListener('click', showDashboardView);
