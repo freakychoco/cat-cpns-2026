@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b73">
+  <meta name="description" content="Platform latihan dan simulasi CAT CPNS 2026: TWK, TIU, dan TKP.">
+  <title>Latihan CAT CPNS 2026</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#15243a;background:#f4f7fb;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}
+    body{margin:0;min-width:320px}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1100px,calc(100% - 32px));margin-inline:auto}
+    header{background:#fff;border-bottom:1px solid #e7edf5;position:sticky;top:0;z-index:10}
+    .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;color:#123b73;letter-spacing:-.3px}
+    .brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#e8f0ff;color:#174b91;font-size:20px}
+    .navlinks{display:flex;align-items:center;gap:24px;color:#506078;font-size:14px;font-weight:600}
+    .nav-actions{display:flex;gap:9px;align-items:center}
+    button,.btn{border:0;border-radius:12px;padding:12px 17px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:.16s ease}
+    button:focus-visible,a:focus-visible{outline:3px solid #85b5ff;outline-offset:3px}
+    .btn-outline{background:#fff;border:1px solid #d5dfec;color:#24466f}
+    .btn-primary{background:#174b91;color:#fff;box-shadow:0 7px 18px #174b9124}
+    .btn-primary:hover{background:#103b77;transform:translateY(-1px)}
+    .btn-outline:hover{background:#f4f8ff}
+    .hero{padding:66px 0 46px;background:radial-gradient(circle at 86% 15%,#dceaff 0,transparent 28%),linear-gradient(135deg,#f8fbff,#edf4ff)}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:42px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;border:1px solid #d6e5ff;background:#fff;color:#174b91;padding:7px 11px;border-radius:999px;font-weight:700;font-size:12px}
+    h1{font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-1.8px;color:#102b50;margin:18px 0 16px}
+    .lead{font-size:17px;line-height:1.7;color:#586b84;max-width:620px;margin:0 0 25px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .hero-note{font-size:12px;color:#718198;margin-top:15px}
+    .preview{background:#fff;border:1px solid #e0e9f5;border-radius:22px;padding:23px;box-shadow:0 22px 55px #163d7014}
+    .preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+    .preview-title{font-size:14px;font-weight:800;color:#1d3555}
+    .live{font-size:11px;color:#16804a;background:#e8f8ef;padding:6px 9px;border-radius:999px;font-weight:800}
+    .score-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+    .score{background:#f4f7fc;border-radius:13px;padding:13px 8px;text-align:center}
+    .score b{display:block;font-size:22px;color:#174b91}
+    .score span{font-size:11px;color:#65768d;font-weight:700}
+    .progress-label{display:flex;justify-content:space-between;font-size:12px;color:#63748b;margin:22px 0 8px}
+    .bar{height:9px;background:#edf1f7;border-radius:99px;overflow:hidden}
+    .bar i{display:block;width:68%;height:100%;background:#3678ce;border-radius:99px}
+    .section{padding:48px 0}
+    .section-head{text-align:center;max-width:660px;margin:0 auto 27px}
+    .section-head h2{margin:0 0 9px;font-size:clamp(24px,3vw,32px);letter-spacing:-.7px;color:#142d50}
+    .section-head p{margin:0;color:#687991;line-height:1.6}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:#fff;border:1px solid #e4eaf2;border-radius:18px;padding:21px;box-shadow:0 6px 20px #1f3e6410}
+    .card-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#edf4ff;color:#174b91;font-size:21px;margin-bottom:15px}
+    .card h3{margin:0 0 7px;color:#18375e;font-size:18px}
+    .card p{margin:0;color:#687991;font-size:14px;line-height:1.6}
+    .target{margin-top:24px;background:#fff;border:1px solid #e3eaf3;border-radius:18px;padding:20px;display:flex;gap:20px;align-items:center;justify-content:space-between}
+    .target strong{display:block;color:#18375e;margin-bottom:4px}
+    .target p{margin:0;color:#718198;font-size:13px;line-height:1.5}
+    .target-values{display:flex;gap:9px;flex-wrap:wrap}
+    .target-pill{background:#f2f6fc;border-radius:10px;padding:9px 12px;font-size:12px;color:#34516f;font-weight:800}
+    footer{padding:25px 0;background:#102b50;color:#d8e5f5;font-size:12px}
+    footer .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .notice{display:none;margin-top:18px;padding:12px 14px;border-radius:12px;background:#fff8e8;border:1px solid #f3dfac;color:#76551a;font-size:13px;line-height:1.5}
+    @media(max-width:760px){
+      .wrap{width:min(100% - 28px,560px)}
+      .nav{min-height:62px}.navlinks{display:none}.nav-actions .btn-outline{display:none}
+      .nav-actions button{padding:10px 13px}
+      .hero{padding:43px 0 34px}.hero-grid{grid-template-columns:1fr;gap:27px}
+      .lead{font-size:15px}.preview{padding:18px}
+      .section{padding:36px 0}.cards{grid-template-columns:1fr;gap:12px}
+      .card{padding:18px}.target{align-items:flex-start;flex-direction:column}
+      .hero-actions .btn{flex:1 1 145px}
+      footer .foot{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#beranda" aria-label="Latihan CAT CPNS 2026">
+        <span class="brand-mark">✓</span><span>LatihanCAT<span style="color:#5b83bd">CPNS</span></span>
+      </a>
+      <nav class="navlinks" aria-label="Navigasi utama">
+        <a href="#fitur">Fitur</a><a href="#materi">Materi</a><a href="#target">Target nilai</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-outline" type="button" data-info="Fitur login akan diaktifkan setelah koneksi Supabase dipasang.">Masuk</button>
+        <button class="btn btn-primary" type="button" data-info="Pendaftaran akun akan diaktifkan setelah koneksi Supabase dipasang.">Daftar gratis</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">✦ Persiapan Seleksi CPNS 2026</span>
+          <h1>Latihan lebih terarah. Siap hadapi CAT.</h1>
+          <p class="lead">Belajar TWK, TIU, dan TKP melalui latihan soal, simulasi ujian, pembahasan, serta evaluasi perkembangan nilai dalam satu platform.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#materi">Jelajahi latihan <span aria-hidden="true">→</span></a>
+            <button class="btn btn-outline" type="button" data-info="Simulasi CAT akan diaktifkan setelah bank soal dan sistem ujian terhubung.">Lihat simulasi</button>
+          </div>
+          <p class="hero-note">Belajar dari mana saja melalui HP, tablet, atau komputer.</p>
+          <div class="notice" id="notice" role="status" aria-live="polite"></div>
+        </div>
+        <aside class="preview" aria-label="Ringkasan materi latihan">
+          <div class="preview-top"><span class="preview-title">Ringkasan persiapan SKD</span><span class="live">MODE BELAJAR</span></div>
+          <div class="score-row">
+            <div class="score"><b>TWK</b><span>Wawasan</span></div>
+            <div class="score"><b>TIU</b><span>Intelegensia</span></div>
+            <div class="score"><b>TKP</b><span>Karakteristik</span></div>
+          </div>
+          <div class="progress-label"><span>Persiapan ujian</span><span>Belajar bertahap</span></div>
+          <div class="bar"><i></i></div>
+          <p style="font-size:12px;color:#718198;line-height:1.6;margin:13px 0 0">Kerjakan latihan secara konsisten dan pelajari pembahasan untuk memahami proses menjawab.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="fitur">
+      <div class="wrap">
+        <div class="section-head"><h2>Belajar dengan cara yang lebih terstruktur</h2><p>Fitur utama disiapkan untuk membantu peserta memahami materi dan memantau kesiapan menghadapi SKD.</p></div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">▤</div><h3>Bank soal</h3><p>Latihan TWK, TIU, dan TKP berdasarkan kategori materi serta tingkat kesulitan.</p></article>
+          <article class="card"><div class="card-icon">◷</div><h3>Simulasi CAT</h3><p>Latihan dengan batas waktu, navigasi nomor soal, dan hasil ujian setelah selesai.</p></article>
+          <article class="card"><div class="card-icon">✎</div><h3>Pembahasan</h3><p>Pelajari jawaban, penjelasan konsep, rumus, dan langkah penyelesaian soal.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="materi" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head"><h2>Tiga materi utama SKD</h2><p>Setiap materi akan memiliki latihan khusus dan evaluasi tersendiri.</p></div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">🇮🇩</div><h3>TWK</h3><p>Pancasila, UUD 1945, nasionalisme, NKRI, Bhinneka Tunggal Ika, dan bela negara.</p></article>
+          <article class="card"><div class="card-icon">∑</div><h3>TIU</h3><p>Numerik, verbal, logika, analisis, deret angka, dan penalaran.</p></article>
+          <article class="card"><div class="card-icon">◎</div><h3>TKP</h3><p>Pelayanan publik, integritas, kerja sama, profesionalisme, dan sosial budaya.</p></article>
+        </div>
+        <div class="target" id="target">
+          <div><strong>Target nilai latihan</strong><p>Target yang kamu tentukan: TWK 65, TIU 80, dan TKP 166. Ketentuan resmi seleksi perlu selalu diperiksa dari pengumuman pemerintah.</p></div>
+          <div class="target-values"><span class="target-pill">TWK · 65</span><span class="target-pill">TIU · 80</span><span class="target-pill">TKP · 166</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap foot"><span>© 2026 Latihan CAT CPNS. Platform latihan mandiri.</span><span>Belajar konsisten, evaluasi kemampuan, dan persiapkan diri.</span></div></footer>
+
+  <script>
+    document.querySelectorAll('[data-info]').forEach(function(button){
+      button.addEventListener('click',function(){
+        var notice=document.getElementById('notice');
+        notice.textContent=button.getAttribute('data-info');
+        notice.style.display='block';
+        notice.scrollIntoView({behavior:'smooth',block:'nearest'});
+      });
+    });
+  </script>
+</body>
+</html>
