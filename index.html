@@ -278,6 +278,46 @@
     @media(max-width:850px){.admin-platform-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-user-row{grid-template-columns:minmax(0,1fr) auto}.admin-user-row .admin-user-metric{grid-row:2}.admin-user-row .admin-user-role{grid-column:2;grid-row:1}}
     @media(max-width:650px){.leaderboard-controls{grid-template-columns:1fr}.leaderboard-optin{white-space:normal}.leaderboard-controls .btn{width:100%}.admin-users-toolbar{grid-template-columns:1fr}.admin-users-toolbar .btn{width:100%}}
 
+
+    .study-tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+    .study-panel{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfdff;min-width:0}
+    .study-panel h3{margin:0 0 7px;color:#18375e;font-size:15px}
+    .study-panel p{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 12px}
+    .study-goal-form{display:flex;align-items:end;gap:9px;flex-wrap:wrap}
+    .study-goal-form label{display:grid;gap:6px;font-size:12px;font-weight:750;color:#304967;flex:1;min-width:125px}
+    .study-goal-form input{width:100%;min-height:43px;padding:10px 12px;border:1px solid #d7e1ed;border-radius:10px;background:#fff;color:#172b45}
+    .study-goal-form .btn{margin-top:0;min-height:43px}
+    .study-progress-meta{display:flex;justify-content:space-between;gap:10px;margin:15px 0 7px;font-size:12px;color:#566b85}
+    .study-progress-track{height:11px;border-radius:99px;background:#eaf0f7;overflow:hidden}
+    .study-progress-track span{height:100%;display:block;border-radius:99px;background:linear-gradient(90deg,#3478ce,#29a36a);width:0;transition:width .25s ease}
+    .study-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .study-stat{background:#edf4ff;border-radius:10px;padding:8px 10px;color:#315476;font-size:12px;font-weight:750}
+    .study-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:14px;align-items:end}
+    .study-day{display:grid;gap:5px;text-align:center;min-width:0}
+    .study-day-bar{height:47px;background:#edf2f8;border-radius:7px;display:flex;align-items:end;overflow:hidden}
+    .study-day-bar span{display:block;width:100%;min-height:2px;background:#4a86ce;border-radius:7px 7px 0 0}
+    .study-day small{font-size:10px;color:#718198}
+    .study-recommendation-list,.study-notification-list{display:grid;gap:9px}
+    .study-recommendation{border:1px solid #e4eaf2;border-radius:11px;padding:11px;background:#fff}
+    .study-recommendation-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+    .study-recommendation-top strong{font-size:13px;color:#18375e}
+    .study-priority{font-size:10px;font-weight:850;border-radius:999px;padding:5px 8px;background:#edf4ff;color:#315476;white-space:nowrap}
+    .study-priority.high{background:#fff1e9;color:#9b4b1b}
+    .study-recommendation p{margin:0;font-size:12px}
+    .study-recommendation small{display:block;margin-top:6px;color:#6a7b91;font-size:11px}
+    .study-notification{display:flex;gap:9px;align-items:flex-start;border:1px solid #e5ebf3;border-radius:11px;padding:11px;background:#fff}
+    .study-notification.unread{background:#f3f8ff;border-color:#cfe0f5}
+    .study-notification-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:#eaf2ff;color:#245d9d;font-weight:900}
+    .study-notification-content{min-width:0;flex:1}
+    .study-notification-content strong{display:block;color:#18375e;font-size:12px;margin-bottom:3px}
+    .study-notification-content p{font-size:12px;margin:0}
+    .study-notification-content small{display:block;color:#7a899d;font-size:10px;margin-top:5px}
+    .study-notification button{padding:7px 9px;margin:0;font-size:11px;white-space:nowrap}
+    .study-feedback{display:none;margin-top:10px;font-size:12px;padding:9px 10px;border-radius:9px;background:#eaf8ef;color:#176a40}
+    .study-feedback.show{display:block}
+    .study-feedback.error{background:#fff0ef;color:#a13b35}
+    @media(max-width:720px){.study-tools-grid{grid-template-columns:1fr}.study-panel{padding:14px}.study-goal-form .btn{width:100%}}
+
   </style>
 </head>
 <body>
@@ -393,6 +433,38 @@
         <article class="dash-card"><h2>TIU</h2><p>35 soal kemampuan verbal, numerik, dan penalaran.</p></article>
         <article class="dash-card"><h2>TKP</h2><p>45 soal karakteristik pribadi dengan bobot nilai 1–5.</p></article>
         <article class="dash-card wide"><h2>Perkembangan nilai</h2><p>Rata-rata capaian per kategori dari riwayat simulasi dan latihan yang sudah selesai.</p><div id="progressOverview" class="loading-inline">Menghitung perkembangan nilai…</div></article>
+        <article class="dash-card wide" id="studyToolsCard">
+          <h2>Target belajar harian & rekomendasi</h2>
+          <p>Atur target soal harian. Rekomendasi akan disusun dari hasil latihan dan simulasi yang sudah selesai.</p>
+          <div class="study-tools-grid">
+            <section class="study-panel" aria-labelledby="dailyGoalTitle">
+              <h3 id="dailyGoalTitle">Target harian</h3>
+              <p>Target dihitung dari jumlah jawaban yang kamu simpan setiap hari. Zona waktu aktivitas: Asia/Jakarta.</p>
+              <div class="study-goal-form">
+                <label for="dailyQuestionTarget">Target soal per hari (5–100)
+                  <input id="dailyQuestionTarget" type="number" min="5" max="100" step="1" value="15" inputmode="numeric">
+                </label>
+                <button class="btn btn-primary" id="saveDailyTargetButton" type="button">Simpan target</button>
+              </div>
+              <div id="dailyGoalFeedback" class="study-feedback" role="status"></div>
+              <div class="study-progress-meta"><strong id="dailyGoalCount">0 / 15 soal hari ini</strong><span id="dailyGoalPercent">0%</span></div>
+              <div class="study-progress-track" role="progressbar" aria-label="Progres target belajar harian" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="dailyGoalBar"><span id="dailyGoalBarFill"></span></div>
+              <div class="study-stats"><span class="study-stat" id="studyStreak">🔥 0 hari beruntun</span><span class="study-stat" id="studyRemaining">Sisa 15 soal</span></div>
+              <div id="studyWeekChart" class="study-week" aria-label="Aktivitas tujuh hari terakhir"></div>
+            </section>
+            <section class="study-panel" aria-labelledby="recommendationTitle">
+              <h3 id="recommendationTitle">Rekomendasi belajar</h3>
+              <p>Prioritas dihitung dari capaian jawaban pada sesi yang sudah selesai. Ini panduan belajar, bukan prediksi kelulusan.</p>
+              <div id="studyRecommendationList" class="study-recommendation-list"><div class="loading-inline">Memuat rekomendasi…</div></div>
+            </section>
+            <section class="study-panel" aria-labelledby="notificationTitle" style="grid-column:1/-1">
+              <div class="study-recommendation-top"><h3 id="notificationTitle" style="margin:0">Notifikasi aplikasi</h3><button class="btn btn-outline" id="refreshStudyToolsButton" type="button">Muat ulang</button></div>
+              <p>Pengingat dan pemberitahuan ditampilkan di dalam aplikasi. Notifikasi push ke layar HP belum diaktifkan.</p>
+              <div id="studyNotificationList" class="study-notification-list"><div class="loading-inline">Memuat notifikasi…</div></div>
+            </section>
+          </div>
+        </article>
+
         <article class="dash-card wide"><h2>Riwayat latihan dan ujian</h2><div id="recentResults" class="loading-inline">Memuat riwayat ujian…</div></article>
         <article class="dash-card wide" id="leaderboardCard">
           <h2>Papan peringkat simulasi CAT</h2>
@@ -674,6 +746,7 @@
       document.getElementById('profileDetails').textContent = 'Nama: ' + fullName + ' · Email: ' + email + ' · Status: ' + role;
       loadDashboardData();
       loadLeaderboardWidget();
+      loadStudyTools();
     }
     function hideAllAppViews() {
       ['publicView','dashboardView','adminView','examView','resultView'].forEach(id => document.getElementById(id).classList.add('hidden'));
@@ -985,6 +1058,128 @@
       } finally {
         button.disabled = false;
         button.textContent = 'Simpan pilihan';
+      }
+    }
+
+
+    // ================= TARGET HARIAN, REKOMENDASI, NOTIFIKASI =================
+    function setStudyFeedback(message, type='success') {
+      const box = $('dailyGoalFeedback');
+      box.textContent = message;
+      box.className = 'study-feedback show' + (type === 'error' ? ' error' : '');
+    }
+
+    function formatStudyDate(value) {
+      if (!value) return '—';
+      const d = new Date(value + 'T12:00:00');
+      return d.toLocaleDateString('id-ID', { weekday: 'short' });
+    }
+
+    function renderStudyDashboard(data) {
+      const target = Number(data?.daily_question_target || 15);
+      const done = Number(data?.questions_done_today || 0);
+      const remaining = Number(data?.remaining_today ?? Math.max(target - done, 0));
+      const pct = Math.max(0, Math.min(100, Number(data?.goal_percent || 0)));
+      $('dailyQuestionTarget').value = String(target);
+      $('dailyGoalCount').textContent = `${done} / ${target} soal hari ini`;
+      $('dailyGoalPercent').textContent = `${Math.round(pct)}%`;
+      $('dailyGoalBarFill').style.width = `${pct}%`;
+      $('dailyGoalBar').setAttribute('aria-valuenow', String(Math.round(pct)));
+      $('studyStreak').textContent = `🔥 ${Number(data?.study_streak_days || 0)} hari beruntun`;
+      $('studyRemaining').textContent = remaining === 0 ? 'Target tercapai!' : `Sisa ${remaining} soal`;
+      const days = Array.isArray(data?.last_7_days) ? data.last_7_days : [];
+      const max = Math.max(1, ...days.map(day => Number(day.questions || 0)));
+      $('studyWeekChart').innerHTML = days.map(day => {
+        const value = Number(day.questions || 0);
+        const height = value ? Math.max(5, Math.round(value / max * 100)) : 2;
+        return `<div class="study-day"><div class="study-day-bar" title="${value} soal"><span style="height:${height}%"></span></div><small>${escapeHtml(formatStudyDate(day.day))}</small></div>`;
+      }).join('');
+    }
+
+    function renderStudyRecommendations(data) {
+      const categories = Array.isArray(data?.categories) ? data.categories : [];
+      const weak = Array.isArray(data?.weak_subcategories) ? data.weak_subcategories : [];
+      if (!data?.has_completed_data) {
+        $('studyRecommendationList').innerHTML = '<div class="loading-inline">Belum ada hasil selesai. Selesaikan satu latihan atau simulasi untuk mendapatkan rekomendasi berdasarkan kemampuanmu.</div>';
+        return;
+      }
+      const categoryHtml = categories.map(item => {
+        const pct = item.accuracy_pct == null ? null : Number(item.accuracy_pct);
+        const priority = item.priority || 'Mulai belajar';
+        const priorityClass = priority === 'Prioritas tinggi' ? 'high' : '';
+        return `<article class="study-recommendation"><div class="study-recommendation-top"><strong>${escapeHtml(item.category || '')} · ${pct == null ? 'Belum ada data' : pct.toFixed(1) + '%'}</strong><span class="study-priority ${priorityClass}">${escapeHtml(priority)}</span></div><p>${escapeHtml(item.recommendation || '')}</p><small>${Number(item.attempted_questions || 0)} soal dianalisis</small></article>`;
+      }).join('');
+      const weakHtml = weak.length ? `<div class="study-recommendation"><div class="study-recommendation-top"><strong>Submateri yang perlu ditinjau</strong></div>${weak.slice(0,3).map(item => `<p style="margin-top:6px"><strong>${escapeHtml(item.category)}:</strong> ${escapeHtml(item.subcategory)} · ${Number(item.accuracy_pct || 0).toFixed(1)}% dari ${Number(item.attempted_questions || 0)} soal</p>`).join('')}</div>` : '';
+      $('studyRecommendationList').innerHTML = categoryHtml + weakHtml;
+    }
+
+    function renderStudyNotifications(items) {
+      const notifications = Array.isArray(items) ? items : [];
+      if (!notifications.length) {
+        $('studyNotificationList').innerHTML = '<div class="loading-inline">Belum ada notifikasi. Pemberitahuan hasil ujian dan target harian akan muncul di sini.</div>';
+        return;
+      }
+      $('studyNotificationList').innerHTML = notifications.map(item => {
+        const unread = !item.read_at;
+        const date = item.created_at ? new Date(item.created_at).toLocaleString('id-ID') : '';
+        const icon = item.kind === 'goal_reached' ? '✓' : item.kind === 'exam_result' ? '▤' : 'i';
+        return `<article class="study-notification ${unread ? 'unread' : ''}"><span class="study-notification-icon" aria-hidden="true">${icon}</span><div class="study-notification-content"><strong>${escapeHtml(item.title || 'Notifikasi')}</strong><p>${escapeHtml(item.body || '')}</p><small>${escapeHtml(date)}${unread ? ' · Belum dibaca' : ' · Sudah dibaca'}</small></div>${unread ? `<button class="btn btn-outline" type="button" data-notification-read="${escapeHtml(item.id)}">Tandai dibaca</button>` : ''}</article>`;
+      }).join('');
+    }
+
+    async function loadStudyTools() {
+      if (!supabaseClient || !currentSession?.user) return;
+      $('studyRecommendationList').innerHTML = '<div class="loading-inline">Menghitung rekomendasi…</div>';
+      $('studyNotificationList').innerHTML = '<div class="loading-inline">Memuat notifikasi…</div>';
+      try {
+        const [dashboardResult, recommendationResult, notificationResult] = await Promise.all([
+          supabaseClient.rpc('get_my_study_dashboard'),
+          supabaseClient.rpc('get_my_study_recommendations'),
+          supabaseClient.rpc('get_my_notifications', { p_limit: 10 })
+        ]);
+        if (dashboardResult.error) throw dashboardResult.error;
+        if (recommendationResult.error) throw recommendationResult.error;
+        if (notificationResult.error) throw notificationResult.error;
+        renderStudyDashboard(dashboardResult.data || {});
+        renderStudyRecommendations(recommendationResult.data || {});
+        renderStudyNotifications(notificationResult.data || []);
+      } catch (error) {
+        console.error('Target/rekomendasi/notifikasi gagal dimuat:', error);
+        $('studyRecommendationList').innerHTML = `<div class="study-feedback show error">Fitur belajar belum dapat dimuat. Jalankan SQL 08_target_harian_notifikasi_rekomendasi.sql. Detail: ${escapeHtml(error.message || 'Kesalahan koneksi.')}</div>`;
+        $('studyNotificationList').innerHTML = '<div class="loading-inline">Notifikasi belum dapat dimuat.</div>';
+      }
+    }
+
+    async function saveDailyStudyTarget() {
+      const target = Number($('dailyQuestionTarget').value);
+      const button = $('saveDailyTargetButton');
+      if (!Number.isInteger(target) || target < 5 || target > 100) {
+        setStudyFeedback('Masukkan target antara 5 sampai 100 soal per hari.', 'error');
+        return;
+      }
+      button.disabled = true;
+      button.textContent = 'Menyimpan…';
+      try {
+        const { data, error } = await supabaseClient.rpc('set_my_daily_question_target', { p_target: target });
+        if (error) throw error;
+        setStudyFeedback(`Target harian berhasil diatur menjadi ${Number(data?.daily_question_target || target)} soal.`, 'success');
+        await loadStudyTools();
+      } catch (error) {
+        setStudyFeedback(error.message || 'Target harian gagal disimpan.', 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Simpan target';
+      }
+    }
+
+    async function markStudyNotificationRead(notificationId) {
+      try {
+        const { data, error } = await supabaseClient.rpc('mark_my_notification_read', { p_notification_id: notificationId });
+        if (error) throw error;
+        if (data?.updated) await loadStudyTools();
+      } catch (error) {
+        console.warn('Notifikasi tidak dapat ditandai dibaca:', error);
+        setStudyFeedback(error.message || 'Notifikasi gagal diperbarui.', 'error');
       }
     }
 
@@ -1674,6 +1869,12 @@
     $('openAdminPanelButton').addEventListener('click', openAdminPanel);
     $('adminBackButton').addEventListener('click', showDashboardView);
     $('saveLeaderboardSettings').addEventListener('click', saveLeaderboardSettings);
+    $('saveDailyTargetButton').addEventListener('click', saveDailyStudyTarget);
+    $('refreshStudyToolsButton').addEventListener('click', loadStudyTools);
+    $('studyNotificationList').addEventListener('click', event => {
+      const button = event.target.closest('[data-notification-read]');
+      if (button) markStudyNotificationRead(button.dataset.notificationRead);
+    });
     $('adminUsersRefreshButton').addEventListener('click', loadAdminOverview);
     $('adminUsersSearch').addEventListener('keydown', event => {
       if (event.key === 'Enter') loadAdminOverview();
