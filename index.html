@@ -189,6 +189,22 @@
     .result-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
     .loading-inline{color:#708198;font-size:13px;padding:14px 0}
     .admin-note{padding:12px 14px;border:1px dashed #cbd9e9;border-radius:12px;color:#63758d;font-size:12px;line-height:1.6;margin-top:13px}
+    .practice-form{display:grid;grid-template-columns:1fr 180px auto;gap:10px;align-items:end;margin-top:15px}
+    .practice-form label{display:grid;gap:6px;color:#304967;font-size:12px;font-weight:800}
+    .practice-form select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #d7e1ed;border-radius:11px;background:#fff;color:#172b45;font:inherit;font-size:14px}
+    .progress-bars{display:grid;gap:13px;margin-top:16px}
+    .progress-row{display:grid;grid-template-columns:54px minmax(0,1fr) 48px;gap:10px;align-items:center}
+    .progress-row strong{font-size:12px;color:#304967}
+    .progress-track{height:11px;border-radius:99px;background:#edf1f7;overflow:hidden}
+    .progress-track span{display:block;height:100%;border-radius:99px;background:#3678ce}
+    .progress-percent{text-align:right;font-size:12px;font-weight:800;color:#24466f;font-variant-numeric:tabular-nums}
+    .history-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #edf1f6;flex-wrap:wrap}
+    .history-row:last-child{border-bottom:0}
+    .history-name{font-size:13px;font-weight:800;color:#24466f}
+    .history-date{font-size:11px;color:#7a899d;margin-top:4px}
+    .history-score{font-size:14px;font-weight:850;color:#174b91;white-space:nowrap}
+    .dash-card .field{margin:0}
+    @media(max-width:650px){.practice-form{grid-template-columns:1fr 1fr}.practice-form button{grid-column:1/-1;width:100%}.progress-row{grid-template-columns:42px minmax(0,1fr) 42px}}
     @media(max-width:850px){.exam-layout{grid-template-columns:1fr}.exam-sidebar{position:static}.question-grid{grid-template-columns:repeat(10,minmax(0,1fr));max-height:220px}}
     @media(max-width:560px){.exam-page{padding:17px 0 40px}.exam-heading{align-items:flex-start;flex-direction:column}.exam-toolbar{width:100%;justify-content:space-between}.timer-chip,.exam-counter{padding:9px 11px}.question-grid{grid-template-columns:repeat(8,minmax(0,1fr));max-height:210px}.exam-sidebar{padding:14px}.exam-panel{padding:15px}.exam-bottom{gap:7px}.exam-bottom .btn{min-width:0;flex:1;padding:11px 8px;font-size:12px}.result-scores{grid-template-columns:repeat(2,1fr)}.review-item summary{align-items:flex-start}.result-actions .btn{flex:1}}
 
@@ -281,10 +297,33 @@
           <button class="btn btn-primary" id="startExamButton" type="button">Mulai simulasi CAT <span aria-hidden="true">→</span></button>
           <div class="admin-note" id="activeExamHint">Bank soal aktif tersedia: 118 soal. Target latihan: TWK 65, TIU 80, TKP 166.</div>
         </article>
+        <article class="dash-card wide">
+          <h2>Latihan per materi</h2>
+          <p>Pilih satu kategori untuk berlatih tanpa harus mengerjakan seluruh simulasi. Jawaban dan pembahasan akan tersimpan di akunmu.</p>
+          <div class="practice-form">
+            <label for="practiceCategory">Materi
+              <select id="practiceCategory">
+                <option value="TWK">TWK · Wawasan Kebangsaan</option>
+                <option value="TIU">TIU · Intelegensia Umum</option>
+                <option value="TKP">TKP · Karakteristik Pribadi</option>
+              </select>
+            </label>
+            <label for="practiceCount">Jumlah soal
+              <select id="practiceCount">
+                <option value="10">10 soal</option>
+                <option value="20">20 soal</option>
+                <option value="30">30 soal</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" id="startPracticeButton" type="button">Mulai latihan →</button>
+          </div>
+          <div class="admin-note" id="practiceHint">Pilih materi dan jumlah soal. Waktu latihan disediakan 2 menit per soal.</div>
+        </article>
         <article class="dash-card"><h2>TWK</h2><p>30 soal wawasan kebangsaan dalam simulasi penuh.</p></article>
         <article class="dash-card"><h2>TIU</h2><p>35 soal kemampuan verbal, numerik, dan penalaran.</p></article>
         <article class="dash-card"><h2>TKP</h2><p>45 soal karakteristik pribadi dengan bobot nilai 1–5.</p></article>
-        <article class="dash-card wide"><h2>Riwayat ujian terakhir</h2><div id="recentResults" class="loading-inline">Memuat riwayat ujian…</div></article>
+        <article class="dash-card wide"><h2>Perkembangan nilai</h2><p>Rata-rata capaian per kategori dari riwayat simulasi dan latihan yang sudah selesai.</p><div id="progressOverview" class="loading-inline">Menghitung perkembangan nilai…</div></article>
+        <article class="dash-card wide"><h2>Riwayat latihan dan ujian</h2><div id="recentResults" class="loading-inline">Memuat riwayat ujian…</div></article>
         <article class="dash-card wide"><h2>Profil akun</h2><p id="profileDetails">Email akun akan ditampilkan di sini.</p></article>
       </div>
     </div>
@@ -293,7 +332,7 @@
   <main id="examView" class="exam-page hidden">
     <div class="wrap">
       <div class="exam-heading">
-        <div><h1>Simulasi CAT SKD</h1><p id="examSubtitle">110 soal · 100 menit · Simpan jawaban otomatis</p></div>
+        <div><h1 id="examHeadingTitle">Simulasi CAT SKD</h1><p id="examSubtitle">110 soal · 100 menit · Simpan jawaban otomatis</p></div>
         <div class="exam-toolbar"><span class="exam-counter" id="answeredCounter">0 / 110 dijawab</span><span class="timer-chip" id="examTimer">100:00</span></div>
       </div>
       <div class="exam-progress"><span id="examProgressBar" style="width:0%"></span></div>
@@ -307,7 +346,7 @@
           <div class="exam-bottom"><button class="btn btn-outline" type="button" id="previousQuestion">← Sebelumnya</button><button class="btn btn-outline" type="button" id="nextQuestion">Selanjutnya →</button></div>
         </section>
         <aside class="exam-sidebar">
-          <div class="side-title"><h2>Navigasi soal</h2><span class="question-number">110 nomor</span></div>
+          <div class="side-title"><h2>Navigasi soal</h2><span class="question-number" id="sideTitle">110 nomor</span></div>
           <p class="side-caption">Pilih nomor untuk berpindah soal. Warna hijau berarti jawaban sudah tersimpan.</p>
           <div class="question-grid" id="questionGrid" aria-label="Navigasi nomor soal"></div>
           <div class="nav-legend"><span><i class="legend-dot"></i> Kosong</span><span><i class="legend-dot green"></i> Dijawab</span><span><i class="legend-dot blue"></i> Aktif</span></div>
@@ -322,7 +361,7 @@
     <div class="wrap">
       <section class="result-panel">
         <div class="result-head">
-          <div><h1>Hasil simulasi CAT</h1><p id="resultSubtitle">Penilaian selesai. Pelajari pembahasan untuk memperbaiki kemampuan.</p></div>
+          <div><h1 id="resultHeading">Hasil simulasi CAT</h1><p id="resultSubtitle">Penilaian selesai. Pelajari pembahasan untuk memperbaiki kemampuan.</p></div>
           <span class="result-status" id="resultStatus">Belum memenuhi semua target</span>
         </div>
         <div class="result-scores" id="resultScores"></div>
@@ -641,6 +680,7 @@
     let savingQuestion = false;
     let finishingExam = false;
     let lastExamResult = null;
+    let lastExamMode = 'full';
 
     const $ = (id) => document.getElementById(id);
     const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -687,39 +727,119 @@
       if (currentSession?.user) showDashboard(currentSession.user, window.currentProfile || null);
     }
 
+    function updatePracticeCountOptions() {
+      const category = $('practiceCategory').value;
+      const maxCount = { TWK: 30, TIU: 40, TKP: 48 }[category] || 30;
+      const select = $('practiceCount');
+      const choices = [10,20,30,40,50].filter(n => n <= maxCount);
+      select.innerHTML = choices.map(n => `<option value="${n}">${n} soal</option>`).join('');
+      if (!choices.includes(Number(select.value))) select.value = String(choices[0] || 10);
+      $('practiceHint').textContent = `Tersedia ${maxCount} soal aktif untuk ${category}. Waktu latihan: 2 menit per soal.`;
+    }
+
+    function renderProgressOverview(results, sessionsById) {
+      const categories = [
+        { key: 'TWK', score: 'twk_score', fullMax: 150 },
+        { key: 'TIU', score: 'tiu_score', fullMax: 175 },
+        { key: 'TKP', score: 'tkp_score', fullMax: 225 }
+      ];
+      const values = categories.map(category => {
+        const percentages = [];
+        (results || []).forEach(result => {
+          const session = sessionsById.get(result.session_id);
+          const isPractice = session?.mode === 'practice';
+          if (isPractice && session.practice_category !== category.key) return;
+          const maxScore = isPractice
+            ? Math.max(1, (session.question_ids || []).length * 5)
+            : category.fullMax;
+          percentages.push(Math.max(0, Math.min(100, Number(result[category.score] || 0) / maxScore * 100)));
+        });
+        const average = percentages.length
+          ? percentages.reduce((sum, value) => sum + value, 0) / percentages.length
+          : 0;
+        return { ...category, average, attempts: percentages.length };
+      });
+      if (!results?.length) {
+        $('progressOverview').innerHTML = '<p class="loading-inline">Belum ada nilai untuk ditampilkan. Selesaikan latihan atau simulasi pertamamu untuk mulai melihat perkembangan.</p>';
+        return;
+      }
+      $('progressOverview').innerHTML = `<div class="progress-bars">${values.map(item => `
+        <div class="progress-row">
+          <strong>${item.key}</strong>
+          <div class="progress-track" role="img" aria-label="Rata-rata ${item.key} ${item.average.toFixed(0)} persen"><span style="width:${item.average.toFixed(1)}%"></span></div>
+          <span class="progress-percent">${item.attempts ? item.average.toFixed(0) + '%' : '—'}</span>
+        </div>`).join('')}</div><p class="muted-note">Persentase menormalkan nilai terhadap jumlah soal pada sesi terkait. Angka ini adalah indikator belajar, bukan passing grade resmi.</p>`;
+    }
+
     async function loadDashboardData() {
       if (!supabaseClient || !currentSession?.user) return;
-      $('recentResults').textContent = 'Memuat riwayat ujian…';
+      $('recentResults').textContent = 'Memuat riwayat latihan…';
+      $('progressOverview').textContent = 'Menghitung perkembangan nilai…';
+      updatePracticeCountOptions();
+      let results = [];
+      let sessionsById = new Map();
       try {
         const { data, error } = await supabaseClient
           .from('exam_results')
-          .select('twk_score,tiu_score,tkp_score,total_score,passed,created_at')
+          .select('session_id,twk_score,tiu_score,tkp_score,total_score,passed,correct_count,wrong_count,unanswered_count,created_at')
           .eq('user_id', currentSession.user.id)
           .order('created_at', { ascending: false })
-          .limit(3);
+          .limit(20);
         if (error) throw error;
-        if (!data || !data.length) {
-          $('recentResults').textContent = 'Belum ada riwayat ujian. Mulai simulasi pertama kamu.';
+        results = data || [];
+        if (results.length) {
+          const ids = results.map(r => r.session_id);
+          const { data: sessions, error: sessionError } = await supabaseClient
+            .from('exam_sessions')
+            .select('id,mode,practice_category,question_ids,duration_seconds,started_at')
+            .eq('user_id', currentSession.user.id)
+            .in('id', ids);
+          if (sessionError) throw sessionError;
+          sessionsById = new Map((sessions || []).map(session => [session.id, session]));
+        }
+        renderProgressOverview(results, sessionsById);
+        if (!results.length) {
+          $('recentResults').textContent = 'Belum ada riwayat ujian. Mulai simulasi atau latihan pertama kamu.';
         } else {
-          $('recentResults').innerHTML = data.map((r, i) => `
-            <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #edf1f6;flex-wrap:wrap">
-              <span style="color:#526780;font-size:13px">${new Date(r.created_at).toLocaleString('id-ID')}</span>
-              <strong style="color:#174b91">Total ${Number(r.total_score).toFixed(0)}</strong>
-              <span class="${r.passed ? 'status-pill' : 'count-pill'}">${r.passed ? 'Target tercapai' : 'Perlu latihan'}</span>
-            </div>`).join('');
+          $('recentResults').innerHTML = results.slice(0, 8).map(result => {
+            const session = sessionsById.get(result.session_id);
+            const isPractice = session?.mode === 'practice';
+            const category = session?.practice_category || '';
+            const score = isPractice ? result[category.toLowerCase() + '_score'] : result.total_score;
+            const label = isPractice ? `Latihan ${category} · ${(session?.question_ids || []).length} soal` : 'Simulasi CAT penuh';
+            const date = new Date(result.created_at).toLocaleString('id-ID');
+            const status = isPractice ? 'Latihan selesai' : (result.passed ? 'Semua target tercapai' : 'Perlu latihan');
+            return `<div class="history-row"><div><div class="history-name">${escapeHtml(label)}</div><div class="history-date">${escapeHtml(date)} · ${escapeHtml(status)}</div></div><strong class="history-score">${isPractice ? category + ' ' : 'Total '}${Number(score || 0).toFixed(0)}</strong></div>`;
+          }).join('');
         }
       } catch (error) {
-        console.warn('Riwayat ujian belum dapat dimuat:', error);
+        console.warn('Riwayat/progres belum dapat dimuat:', error);
         $('recentResults').textContent = 'Riwayat belum dapat dimuat. ' + (error.message || 'Periksa kebijakan akses database.');
+        $('progressOverview').textContent = 'Perkembangan belum dapat dimuat. Periksa izin baca exam_sessions dan exam_results.';
       }
       try {
         const { data, error } = await supabaseClient.rpc('get_my_active_cat_exam');
-        if (!error && data?.session_id) {
-          $('activeExamHint').textContent = 'Kamu memiliki ujian yang belum selesai. Tekan “Lanjutkan ujian” untuk kembali ke sesi tersebut.';
-          $('startExamButton').textContent = 'Lanjutkan ujian →';
+        if (error) throw error;
+        if (data?.session_id) {
+          if (data.mode === 'practice') {
+            $('practiceHint').textContent = `Ada latihan ${data.practice_category || ''} yang belum selesai. Klik Lanjutkan latihan untuk kembali.`;
+            $('startPracticeButton').disabled = false;
+            $('startPracticeButton').textContent = `Lanjutkan latihan ${data.practice_category || ''} →`;
+            $('startExamButton').disabled = true;
+            $('startExamButton').textContent = 'Selesaikan sesi aktif dahulu';
+          } else {
+            $('activeExamHint').textContent = 'Kamu memiliki simulasi CAT yang belum selesai. Tekan “Lanjutkan ujian” untuk kembali ke sesi tersebut.';
+            $('startExamButton').disabled = false;
+            $('startExamButton').textContent = 'Lanjutkan ujian →';
+            $('startPracticeButton').disabled = true;
+            $('startPracticeButton').textContent = 'Selesaikan sesi aktif dahulu';
+          }
         } else {
           $('activeExamHint').textContent = 'Bank soal aktif tersedia: 118 soal. Target latihan: TWK 65, TIU 80, TKP 166.';
+          $('startExamButton').disabled = false;
           $('startExamButton').textContent = 'Mulai simulasi CAT →';
+          $('startPracticeButton').disabled = false;
+          $('startPracticeButton').textContent = 'Mulai latihan →';
         }
       } catch (error) {
         console.warn('Pemeriksaan sesi aktif gagal:', error);
@@ -748,12 +868,14 @@
         if (!q) throw new Error('Ada soal yang tidak dapat dibaca. Periksa status soal dan kebijakan RLS.');
         return { ...q, options: optionsMap.get(id) || [] };
       });
-      if (examQuestions.length !== 110) throw new Error('Jumlah soal yang berhasil dimuat bukan 110.');
+      if (!examQuestions.length || examQuestions.length !== ids.length) throw new Error('Jumlah soal yang berhasil dimuat tidak sesuai dengan sesi.');
       activeExam = {
         session_id: sessionInfo.session_id,
         question_ids: ids,
         started_at: sessionInfo.started_at,
-        time_limit_seconds: sessionInfo.time_limit_seconds || 6000
+        time_limit_seconds: sessionInfo.time_limit_seconds || (sessionInfo.mode === 'practice' ? ids.length * 120 : 6000),
+        mode: sessionInfo.mode || 'full',
+        practice_category: sessionInfo.practice_category || null
       };
       answerSelections = new Map();
       currentQuestionIndex = 0;
@@ -776,6 +898,11 @@
       $('publicView').classList.add('hidden');
       $('resultView').classList.add('hidden');
       $('examView').classList.remove('hidden');
+      $('examHeadingTitle').textContent = activeExam.mode === 'practice' ? `Latihan ${activeExam.practice_category}` : 'Simulasi CAT SKD';
+      $('examSubtitle').textContent = activeExam.mode === 'practice'
+        ? `${examQuestions.length} soal · ${Math.round(activeExam.time_limit_seconds / 60)} menit · Mode latihan`
+        : '110 soal · 100 menit · Simpan jawaban otomatis';
+      $('sideTitle').textContent = `${examQuestions.length} nomor`;
       $('publicNav').classList.add('hidden');
       $('signedOutActions').classList.add('hidden');
       $('signedInActions').classList.remove('hidden');
@@ -794,6 +921,9 @@
         const { data: activeData, error: activeError } = await supabaseClient.rpc('get_my_active_cat_exam');
         if (activeError) throw activeError;
         let sessionInfo = activeData;
+        if (sessionInfo?.session_id && sessionInfo.mode === 'practice') {
+          throw new Error(`Masih ada latihan ${sessionInfo.practice_category || ''} yang belum selesai. Lanjutkan atau selesaikan latihan tersebut terlebih dahulu.`);
+        }
         if (!sessionInfo?.session_id) {
           const { data, error } = await supabaseClient.rpc('start_cat_exam');
           if (error) throw error;
@@ -806,6 +936,41 @@
       } finally {
         button.disabled = false;
         button.textContent = oldText;
+      }
+    }
+
+    async function startOrResumePractice() {
+      const button = $('startPracticeButton');
+      const oldText = button.textContent;
+      button.disabled = true;
+      button.textContent = 'Menyiapkan latihan…';
+      try {
+        const { data: activeData, error: activeError } = await supabaseClient.rpc('get_my_active_cat_exam');
+        if (activeError) throw activeError;
+        let sessionInfo = activeData;
+        const selectedCategory = $('practiceCategory').value;
+        const selectedCount = Number($('practiceCount').value);
+        if (sessionInfo?.session_id) {
+          if (sessionInfo.mode !== 'practice') {
+            throw new Error('Kamu masih memiliki simulasi CAT penuh yang belum selesai. Lanjutkan atau selesaikan simulasi tersebut terlebih dahulu.');
+          }
+          sessionInfo.mode = sessionInfo.mode || 'practice';
+        } else {
+          const { data, error } = await supabaseClient.rpc('start_cat_practice', {
+            p_category: selectedCategory,
+            p_question_count: selectedCount
+          });
+          if (error) throw error;
+          sessionInfo = data;
+        }
+        await loadExamSession(sessionInfo);
+      } catch (error) {
+        console.error('Tidak dapat memulai latihan:', error);
+        alert('Latihan belum dapat dimulai: ' + (error.message || 'Terjadi kesalahan.') + '\n\nPastikan file 05_mode_latihan_dan_progres.sql sudah dijalankan.');
+      } finally {
+        button.disabled = false;
+        button.textContent = oldText;
+        loadDashboardData();
       }
     }
 
@@ -878,7 +1043,9 @@
         const { data, error } = await supabaseClient.rpc('finish_cat_exam', { p_session_id: activeExam.session_id });
         if (error) throw error;
         lastExamResult = data;
-        await renderExamResult(data, activeExam.session_id);
+        const completedMode = activeExam.mode || 'full';
+        const completedCategory = activeExam.practice_category || null;
+        await renderExamResult(data, activeExam.session_id, completedMode, completedCategory);
         activeExam = null;
       } catch (error) {
         console.error('Gagal menyelesaikan ujian:', error);
@@ -891,11 +1058,18 @@
       }
     }
 
-    async function renderExamResult(result, sessionId) {
+    async function renderExamResult(result, sessionId, mode='full', practiceCategory=null) {
+      lastExamMode = mode;
       $('examView').classList.add('hidden');
       $('resultView').classList.remove('hidden');
-      $('resultStatus').textContent = result.passed ? 'Semua target tercapai' : 'Belum memenuhi semua target';
-      $('resultStatus').classList.toggle('pass', !!result.passed);
+      $('resultHeading').textContent = mode === 'practice' ? `Hasil latihan ${practiceCategory || ''}` : 'Hasil simulasi CAT';
+      $('resultSubtitle').textContent = mode === 'practice' ? 'Latihan selesai. Pelajari pembahasan untuk memperkuat materi ini.' : 'Penilaian selesai. Pelajari pembahasan untuk memperbaiki kemampuan.';
+      $('resultStatus').textContent = mode === 'practice' ? 'Latihan selesai' : (result.passed ? 'Semua target tercapai' : 'Belum memenuhi semua target');
+      $('resultStatus').classList.toggle('pass', mode === 'practice' || !!result.passed);
+      $('resultTargetMessage').textContent = mode === 'practice'
+        ? `Mode latihan ${practiceCategory || ''}: nilai kategori dihitung dari ${examQuestions.length} soal. Passing grade hanya digunakan untuk simulasi SKD penuh.`
+        : 'Target latihan: TWK 65 · TIU 80 · TKP 166.';
+      $('retryExamButton').textContent = mode === 'practice' ? 'Kembali ke dashboard' : 'Kerjakan simulasi baru';
       $('resultScores').innerHTML = [
         ['TWK', result.twk_score, 'Target 65'],
         ['TIU', result.tiu_score, 'Target 80'],
@@ -955,6 +1129,9 @@
     }
 
     $('startExamButton').addEventListener('click', startOrResumeExam);
+    $('startPracticeButton').addEventListener('click', startOrResumePractice);
+    $('practiceCategory').addEventListener('change', updatePracticeCountOptions);
+    updatePracticeCountOptions();
     $('optionsList').addEventListener('click', event => {
       const button = event.target.closest('[data-option-label]');
       if (button) saveExamAnswer(button.dataset.optionLabel);
@@ -972,7 +1149,7 @@
       if (window.confirm('Keluar dari tampilan ujian? Waktu tetap berjalan dan jawaban yang sudah disimpan tidak hilang.')) showDashboardView();
     });
     $('resultDashboardButton').addEventListener('click', showDashboardView);
-    $('retryExamButton').addEventListener('click', () => { showDashboardView(); setTimeout(startOrResumeExam, 150); });
+    $('retryExamButton').addEventListener('click', () => { if (lastExamMode === 'practice') { showDashboardView(); } else { showDashboardView(); setTimeout(startOrResumeExam, 150); } });
 
   </script>
 </body>
