@@ -113,6 +113,85 @@
       .modal{padding:22px 18px;border-radius:18px}
     }
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+    /* CAT EXAM EXPERIENCE */
+    .exam-page{padding:24px 0 54px;min-height:70vh}
+    .exam-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+    .exam-heading h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.7px;margin:0;color:#102b50}
+    .exam-heading p{margin:5px 0 0;color:#687991;font-size:13px;line-height:1.5}
+    .exam-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+    .timer-chip,.exam-counter{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #dce6f2;border-radius:12px;background:#fff;color:#24466f;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+    .timer-chip.warning{background:#fff5e8;border-color:#f1d7ad;color:#965d12}
+    .exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+    .exam-panel,.exam-sidebar,.result-panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px #1f3e6409}
+    .exam-panel{padding:clamp(16px,3vw,26px);min-width:0}
+    .question-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+    .question-tags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+    .tag{display:inline-flex;align-items:center;border-radius:999px;background:#edf4ff;color:#244f83;padding:6px 10px;font-size:11px;font-weight:800}
+    .tag.category-tiu{background:#eaf8ef;color:#17653a}.tag.category-tkp{background:#fff4e8;color:#8a5a1b}
+    .question-number{font-size:12px;color:#74849a;font-weight:800}
+    .question-text{font-size:clamp(17px,2.4vw,20px);line-height:1.65;color:#152f50;font-weight:650;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 23px}
+    .options-list{display:grid;gap:10px}
+    .option-button{width:100%;display:flex;align-items:flex-start;justify-content:flex-start;gap:12px;text-align:left;padding:13px 14px;border:1px solid #dce5f0;border-radius:13px;background:#fff;color:#304967;font-size:14px;line-height:1.55;font-weight:550;min-height:54px}
+    .option-button:hover{background:#f7faff;border-color:#a9c4e6}
+    .option-button.selected{background:#edf4ff;border:2px solid #2c67a8;padding:12px 13px;color:#163f73}
+    .option-letter{width:27px;height:27px;flex:0 0 27px;border:1px solid #d4dfed;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:850;color:#31577f;background:#f8fafd}
+    .option-button.selected .option-letter{background:#174b91;color:#fff;border-color:#174b91}
+    .save-status{min-height:22px;color:#6c7c91;font-size:12px;margin-top:11px}
+    .save-status.error{color:#a32d2d}.save-status.success{color:#177342}
+    .exam-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid #edf1f6}
+    .exam-bottom .btn{min-width:112px}
+    .exam-sidebar{padding:17px;position:sticky;top:88px}
+    .side-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+    .side-title h2{margin:0;color:#18375e;font-size:15px}
+    .side-caption{color:#718198;font-size:11px;line-height:1.5;margin:0 0 13px}
+    .question-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-height:430px;overflow:auto;padding:2px}
+    .qnav-button{padding:0;min-height:36px;border-radius:8px;border:1px solid #dce5f0;background:#fff;color:#526780;font-size:11px;font-weight:800}
+    .qnav-button.answered{background:#eaf6ef;border-color:#bde3cb;color:#17653a}
+    .qnav-button.current{outline:2px solid #2c67a8;outline-offset:1px;border-color:#2c67a8;color:#174b91}
+    .qnav-button.answered.current{background:#e5efff}
+    .nav-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;color:#718198;font-size:10px}
+    .legend-dot{width:8px;height:8px;display:inline-block;border-radius:3px;margin-right:4px;background:#fff;border:1px solid #cfd9e6}
+    .legend-dot.green{background:#eaf6ef;border-color:#bde3cb}.legend-dot.blue{background:#e5efff;border-color:#2c67a8}
+    .exam-progress{height:7px;background:#edf1f7;border-radius:99px;overflow:hidden;margin:0 0 17px}
+    .exam-progress span{display:block;height:100%;background:#3678ce;border-radius:99px;transition:width .2s ease}
+    .exam-message{margin:0 0 15px;padding:11px 13px;border:1px solid #d6e5f8;background:#f1f7ff;border-radius:12px;color:#31577f;font-size:13px;line-height:1.5}
+    .exam-message.error{background:#fff1f1;border-color:#f2cdcd;color:#963535}
+    .result-panel{padding:clamp(17px,3vw,27px)}
+    .result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+    .result-head h1{font-size:clamp(25px,4vw,36px);margin:0 0 6px;color:#102b50;letter-spacing:-.8px}
+    .result-head p{margin:0;color:#687991;font-size:13px;line-height:1.5}
+    .result-status{padding:9px 13px;border-radius:999px;background:#fff1f1;border:1px solid #f3d1d1;color:#9b3030;font-size:12px;font-weight:850}
+    .result-status.pass{background:#eaf8ef;border-color:#c8ead4;color:#17653a}
+    .result-scores{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px}
+    .result-score{border:1px solid #e1e9f2;border-radius:13px;padding:13px;background:#fbfcfe}
+    .result-score span{display:block;font-size:11px;color:#708198;font-weight:750;margin-bottom:6px}
+    .result-score strong{font-size:25px;color:#174b91;font-variant-numeric:tabular-nums}
+    .result-score small{display:block;color:#8090a4;font-size:10px;margin-top:4px}
+    .result-counts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+    .count-pill{padding:8px 10px;background:#f3f6fa;border-radius:9px;color:#526780;font-size:12px;font-weight:750}
+    .review-title{margin:27px 0 12px;color:#18375e;font-size:19px}
+    .review-list{display:grid;gap:9px}
+    .review-item{border:1px solid #e1e9f2;border-radius:12px;overflow:hidden;background:#fff}
+    .review-item summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#294968;font-size:13px;font-weight:800}
+    .review-item summary::-webkit-details-marker{display:none}
+    .review-item summary:after{content:'＋';color:#6a7f99;font-size:16px}
+    .review-item[open] summary:after{content:'−'}
+    .review-body{padding:0 14px 15px;border-top:1px solid #edf1f6}
+    .review-question{font-size:14px;font-weight:750;line-height:1.6;color:#193757;margin:13px 0}
+    .review-options{display:grid;gap:7px;margin:12px 0}
+    .review-option{padding:9px 10px;border-radius:9px;background:#f6f8fb;color:#50647e;font-size:12px;line-height:1.5;border:1px solid transparent}
+    .review-option.good{background:#eaf8ef;border-color:#c5e8d1;color:#17653a}
+    .review-option.mine{border-color:#8fb1da;background:#eef5ff;color:#214d7d}
+    .review-option strong{font-weight:850;margin-right:5px}
+    .review-note{padding:11px 12px;background:#f5f8fc;border-radius:10px;color:#526780;font-size:12px;line-height:1.65;margin-top:10px;white-space:pre-wrap}
+    .review-note strong{color:#24466f}
+    .result-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+    .loading-inline{color:#708198;font-size:13px;padding:14px 0}
+    .admin-note{padding:12px 14px;border:1px dashed #cbd9e9;border-radius:12px;color:#63758d;font-size:12px;line-height:1.6;margin-top:13px}
+    @media(max-width:850px){.exam-layout{grid-template-columns:1fr}.exam-sidebar{position:static}.question-grid{grid-template-columns:repeat(10,minmax(0,1fr));max-height:220px}}
+    @media(max-width:560px){.exam-page{padding:17px 0 40px}.exam-heading{align-items:flex-start;flex-direction:column}.exam-toolbar{width:100%;justify-content:space-between}.timer-chip,.exam-counter{padding:9px 11px}.question-grid{grid-template-columns:repeat(8,minmax(0,1fr));max-height:210px}.exam-sidebar{padding:14px}.exam-panel{padding:15px}.exam-bottom{gap:7px}.exam-bottom .btn{min-width:0;flex:1;padding:11px 8px;font-size:12px}.result-scores{grid-template-columns:repeat(2,1fr)}.review-item summary{align-items:flex-start}.result-actions .btn{flex:1}}
+
   </style>
 </head>
 <body>
@@ -196,15 +275,67 @@
         <div class="status-pill" id="roleBadge">Peserta</div>
       </div>
       <div class="dashboard-grid">
-        <article class="dash-card"><h2>Latihan TWK</h2><p>Pelajari Pancasila, konstitusi, nasionalisme, NKRI, dan materi kebangsaan lainnya.</p><button class="btn btn-outline" type="button" data-coming-soon>Segera tersedia</button></article>
-        <article class="dash-card"><h2>Latihan TIU</h2><p>Asah kemampuan verbal, numerik, logika, deret angka, dan penalaran.</p><button class="btn btn-outline" type="button" data-coming-soon>Segera tersedia</button></article>
-        <article class="dash-card"><h2>Latihan TKP</h2><p>Pelajari situasi kerja, pelayanan publik, integritas, dan pengambilan keputusan.</p><button class="btn btn-outline" type="button" data-coming-soon>Segera tersedia</button></article>
-        <article class="dash-card"><h2>Simulasi CAT penuh</h2><p>Target simulasi terdiri dari 110 soal dengan timer dan hasil penilaian otomatis.</p><button class="btn btn-outline" type="button" data-coming-soon>Segera tersedia</button></article>
-        <article class="dash-card wide"><h2>Profil akun</h2><p id="profileDetails">Email akun akan ditampilkan di sini.</p><p class="muted-note">Pendaftaran dan login sudah terhubung ke Supabase. Bank soal, mesin ujian, pembahasan, dan riwayat nilai akan ditambahkan pada tahap berikutnya.</p></article>
+        <article class="dash-card wide">
+          <h2>Simulasi CAT SKD penuh</h2>
+          <p>Kerjakan 110 soal: 30 TWK, 35 TIU, dan 45 TKP. Waktu 100 menit. Jawaban disimpan saat dipilih dan penilaian dihitung di database.</p>
+          <button class="btn btn-primary" id="startExamButton" type="button">Mulai simulasi CAT <span aria-hidden="true">→</span></button>
+          <div class="admin-note" id="activeExamHint">Bank soal aktif tersedia: 118 soal. Target latihan: TWK 65, TIU 80, TKP 166.</div>
+        </article>
+        <article class="dash-card"><h2>TWK</h2><p>30 soal wawasan kebangsaan dalam simulasi penuh.</p></article>
+        <article class="dash-card"><h2>TIU</h2><p>35 soal kemampuan verbal, numerik, dan penalaran.</p></article>
+        <article class="dash-card"><h2>TKP</h2><p>45 soal karakteristik pribadi dengan bobot nilai 1–5.</p></article>
+        <article class="dash-card wide"><h2>Riwayat ujian terakhir</h2><div id="recentResults" class="loading-inline">Memuat riwayat ujian…</div></article>
+        <article class="dash-card wide"><h2>Profil akun</h2><p id="profileDetails">Email akun akan ditampilkan di sini.</p></article>
       </div>
     </div>
   </main>
 
+  <main id="examView" class="exam-page hidden">
+    <div class="wrap">
+      <div class="exam-heading">
+        <div><h1>Simulasi CAT SKD</h1><p id="examSubtitle">110 soal · 100 menit · Simpan jawaban otomatis</p></div>
+        <div class="exam-toolbar"><span class="exam-counter" id="answeredCounter">0 / 110 dijawab</span><span class="timer-chip" id="examTimer">100:00</span></div>
+      </div>
+      <div class="exam-progress"><span id="examProgressBar" style="width:0%"></span></div>
+      <div id="examMessage" class="exam-message hidden" role="status"></div>
+      <div class="exam-layout">
+        <section class="exam-panel" aria-live="polite">
+          <div class="question-meta"><div class="question-tags"><span class="tag" id="questionCategory">TWK</span><span class="tag" id="questionSubcategory">Materi</span><span class="tag" id="questionDifficulty">Sedang</span></div><span class="question-number" id="questionNumber">Soal 1 dari 110</span></div>
+          <p class="question-text" id="questionText">Memuat soal…</p>
+          <div class="options-list" id="optionsList"></div>
+          <div class="save-status" id="saveStatus" aria-live="polite"></div>
+          <div class="exam-bottom"><button class="btn btn-outline" type="button" id="previousQuestion">← Sebelumnya</button><button class="btn btn-outline" type="button" id="nextQuestion">Selanjutnya →</button></div>
+        </section>
+        <aside class="exam-sidebar">
+          <div class="side-title"><h2>Navigasi soal</h2><span class="question-number">110 nomor</span></div>
+          <p class="side-caption">Pilih nomor untuk berpindah soal. Warna hijau berarti jawaban sudah tersimpan.</p>
+          <div class="question-grid" id="questionGrid" aria-label="Navigasi nomor soal"></div>
+          <div class="nav-legend"><span><i class="legend-dot"></i> Kosong</span><span><i class="legend-dot green"></i> Dijawab</span><span><i class="legend-dot blue"></i> Aktif</span></div>
+          <button class="btn btn-primary" type="button" id="finishExamButton" style="width:100%;margin-top:16px">Akhiri ujian</button>
+          <button class="btn btn-outline" type="button" id="backDashboardButton" style="width:100%;margin-top:8px">Kembali ke dashboard</button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <main id="resultView" class="exam-page hidden">
+    <div class="wrap">
+      <section class="result-panel">
+        <div class="result-head">
+          <div><h1>Hasil simulasi CAT</h1><p id="resultSubtitle">Penilaian selesai. Pelajari pembahasan untuk memperbaiki kemampuan.</p></div>
+          <span class="result-status" id="resultStatus">Belum memenuhi semua target</span>
+        </div>
+        <div class="result-scores" id="resultScores"></div>
+        <div class="result-counts" id="resultCounts"></div>
+        <div class="exam-message" id="resultTargetMessage">Target latihan: TWK 65 · TIU 80 · TKP 166.</div>
+        <h2 class="review-title">Pembahasan soal</h2>
+        <p class="side-caption">Buka setiap soal untuk melihat jawabanmu, kunci jawaban, penjelasan, rumus, dan langkah penyelesaian jika tersedia.</p>
+        <div id="reviewLoading" class="loading-inline">Memuat pembahasan…</div>
+        <div id="reviewList" class="review-list"></div>
+        <div class="result-actions"><button class="btn btn-primary" type="button" id="resultDashboardButton">Kembali ke dashboard</button><button class="btn btn-outline" type="button" id="retryExamButton">Kerjakan simulasi baru</button></div>
+      </section>
+    </div>
+  </main>
   <footer><div class="wrap foot"><span>© 2026 Latihan CAT CPNS. Platform latihan mandiri.</span><span>Belajar konsisten, evaluasi kemampuan, dan persiapkan diri.</span></div></footer>
 
   <div class="modal-backdrop" id="authBackdrop" role="presentation" aria-hidden="true">
@@ -299,7 +430,7 @@
       forgotWrap.classList.toggle('hidden', isSignup || isRecovery);
     }
     function showDashboard(user, profile) {
-      document.getElementById('publicView').classList.add('hidden');
+      hideAllAppViews();
       document.getElementById('dashboardView').classList.remove('hidden');
       document.getElementById('publicNav').classList.add('hidden');
       document.getElementById('signedOutActions').classList.add('hidden');
@@ -313,10 +444,15 @@
       const role = profile && profile.role === 'admin' ? 'Admin' : 'Peserta';
       document.getElementById('roleBadge').textContent = role;
       document.getElementById('profileDetails').textContent = 'Nama: ' + fullName + ' · Email: ' + email + ' · Status: ' + role;
+      loadDashboardData();
+    }
+    function hideAllAppViews() {
+      ['publicView','dashboardView','examView','resultView'].forEach(id => document.getElementById(id).classList.add('hidden'));
     }
     function showPublic() {
+      stopExamTimer();
+      hideAllAppViews();
       document.getElementById('publicView').classList.remove('hidden');
-      document.getElementById('dashboardView').classList.add('hidden');
       document.getElementById('publicNav').classList.remove('hidden');
       document.getElementById('signedOutActions').classList.remove('hidden');
       document.getElementById('signedInActions').classList.add('hidden');
@@ -336,6 +472,7 @@
       } catch (err) {
         console.warn('Profil belum dapat dimuat:', err);
       }
+      window.currentProfile = profile;
       showDashboard(user, profile);
     }
 
@@ -440,6 +577,7 @@
           const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
           if (error) throw error;
           if (data.user) {
+            currentSession = data.session;
             showMessage('Login berhasil. Membuka dashboard…', 'success');
             await loadProfileAndShow(data.user);
             setTimeout(closeAuth, 500);
@@ -492,6 +630,350 @@
         button.textContent = 'Keluar';
       }
     });
+
+
+    // ================= CAT EXAM FRONTEND =================
+    let activeExam = null;
+    let examQuestions = [];
+    let answerSelections = new Map();
+    let currentQuestionIndex = 0;
+    let examTimerInterval = null;
+    let savingQuestion = false;
+    let finishingExam = false;
+    let lastExamResult = null;
+
+    const $ = (id) => document.getElementById(id);
+    const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+    function showAppMessage(message, type='info') {
+      const el = $('examMessage');
+      el.textContent = message;
+      el.className = 'exam-message' + (type === 'error' ? ' error' : '');
+      el.classList.remove('hidden');
+    }
+    function clearAppMessage() { $('examMessage').classList.add('hidden'); $('examMessage').textContent = ''; }
+    function stopExamTimer() {
+      if (examTimerInterval) window.clearInterval(examTimerInterval);
+      examTimerInterval = null;
+    }
+    function formatRemaining(seconds) {
+      const safe = Math.max(0, Math.floor(seconds));
+      const minutes = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return String(minutes).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+    }
+    function getRemainingSeconds() {
+      if (!activeExam) return 0;
+      const start = new Date(activeExam.started_at).getTime();
+      const end = start + Number(activeExam.time_limit_seconds || 6000) * 1000;
+      return Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    }
+    function startExamTimer() {
+      stopExamTimer();
+      const tick = () => {
+        const remaining = getRemainingSeconds();
+        $('examTimer').textContent = formatRemaining(remaining);
+        $('examTimer').classList.toggle('warning', remaining <= 300);
+        if (remaining <= 0 && !finishingExam) {
+          stopExamTimer();
+          finishExam(true);
+        }
+      };
+      tick();
+      examTimerInterval = window.setInterval(tick, 1000);
+    }
+    function showDashboardView() {
+      stopExamTimer();
+      if (currentSession?.user) showDashboard(currentSession.user, window.currentProfile || null);
+    }
+
+    async function loadDashboardData() {
+      if (!supabaseClient || !currentSession?.user) return;
+      $('recentResults').textContent = 'Memuat riwayat ujian…';
+      try {
+        const { data, error } = await supabaseClient
+          .from('exam_results')
+          .select('twk_score,tiu_score,tkp_score,total_score,passed,created_at')
+          .eq('user_id', currentSession.user.id)
+          .order('created_at', { ascending: false })
+          .limit(3);
+        if (error) throw error;
+        if (!data || !data.length) {
+          $('recentResults').textContent = 'Belum ada riwayat ujian. Mulai simulasi pertama kamu.';
+        } else {
+          $('recentResults').innerHTML = data.map((r, i) => `
+            <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #edf1f6;flex-wrap:wrap">
+              <span style="color:#526780;font-size:13px">${new Date(r.created_at).toLocaleString('id-ID')}</span>
+              <strong style="color:#174b91">Total ${Number(r.total_score).toFixed(0)}</strong>
+              <span class="${r.passed ? 'status-pill' : 'count-pill'}">${r.passed ? 'Target tercapai' : 'Perlu latihan'}</span>
+            </div>`).join('');
+        }
+      } catch (error) {
+        console.warn('Riwayat ujian belum dapat dimuat:', error);
+        $('recentResults').textContent = 'Riwayat belum dapat dimuat. ' + (error.message || 'Periksa kebijakan akses database.');
+      }
+      try {
+        const { data, error } = await supabaseClient.rpc('get_my_active_cat_exam');
+        if (!error && data?.session_id) {
+          $('activeExamHint').textContent = 'Kamu memiliki ujian yang belum selesai. Tekan “Lanjutkan ujian” untuk kembali ke sesi tersebut.';
+          $('startExamButton').textContent = 'Lanjutkan ujian →';
+        } else {
+          $('activeExamHint').textContent = 'Bank soal aktif tersedia: 118 soal. Target latihan: TWK 65, TIU 80, TKP 166.';
+          $('startExamButton').textContent = 'Mulai simulasi CAT →';
+        }
+      } catch (error) {
+        console.warn('Pemeriksaan sesi aktif gagal:', error);
+      }
+    }
+
+    async function loadExamSession(sessionInfo) {
+      if (!sessionInfo?.session_id || !Array.isArray(sessionInfo.question_ids)) {
+        throw new Error('Data sesi ujian tidak lengkap. Coba mulai ujian baru.');
+      }
+      const ids = sessionInfo.question_ids;
+      const [{ data: questions, error: questionError }, { data: options, error: optionError }] = await Promise.all([
+        supabaseClient.from('questions').select('id,category,subcategory,difficulty,question_text').in('id', ids),
+        supabaseClient.from('question_options').select('id,question_id,option_label,option_text,display_order').in('question_id', ids).order('display_order', { ascending: true })
+      ]);
+      if (questionError) throw questionError;
+      if (optionError) throw optionError;
+      const questionMap = new Map((questions || []).map(q => [q.id, q]));
+      const optionsMap = new Map();
+      (options || []).forEach(option => {
+        if (!optionsMap.has(option.question_id)) optionsMap.set(option.question_id, []);
+        optionsMap.get(option.question_id).push(option);
+      });
+      examQuestions = ids.map(id => {
+        const q = questionMap.get(id);
+        if (!q) throw new Error('Ada soal yang tidak dapat dibaca. Periksa status soal dan kebijakan RLS.');
+        return { ...q, options: optionsMap.get(id) || [] };
+      });
+      if (examQuestions.length !== 110) throw new Error('Jumlah soal yang berhasil dimuat bukan 110.');
+      activeExam = {
+        session_id: sessionInfo.session_id,
+        question_ids: ids,
+        started_at: sessionInfo.started_at,
+        time_limit_seconds: sessionInfo.time_limit_seconds || 6000
+      };
+      answerSelections = new Map();
+      currentQuestionIndex = 0;
+      const { data: savedAnswers, error: answerError } = await supabaseClient
+        .from('exam_answers')
+        .select('question_id,selected_option_id')
+        .eq('session_id', activeExam.session_id)
+        .eq('user_id', currentSession.user.id);
+      if (!answerError && savedAnswers) {
+        const optionIdToLabel = new Map();
+        examQuestions.forEach(q => q.options.forEach(o => optionIdToLabel.set(o.id, o.option_label)));
+        savedAnswers.forEach(a => {
+          const label = optionIdToLabel.get(a.selected_option_id);
+          if (label) answerSelections.set(a.question_id, label);
+        });
+      } else if (answerError) {
+        console.warn('Jawaban tersimpan belum dapat dimuat:', answerError.message);
+      }
+      $('dashboardView').classList.add('hidden');
+      $('publicView').classList.add('hidden');
+      $('resultView').classList.add('hidden');
+      $('examView').classList.remove('hidden');
+      $('publicNav').classList.add('hidden');
+      $('signedOutActions').classList.add('hidden');
+      $('signedInActions').classList.remove('hidden');
+      clearAppMessage();
+      renderExamQuestion();
+      startExamTimer();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    async function startOrResumeExam() {
+      const button = $('startExamButton');
+      button.disabled = true;
+      const oldText = button.textContent;
+      button.textContent = 'Menyiapkan ujian…';
+      try {
+        const { data: activeData, error: activeError } = await supabaseClient.rpc('get_my_active_cat_exam');
+        if (activeError) throw activeError;
+        let sessionInfo = activeData;
+        if (!sessionInfo?.session_id) {
+          const { data, error } = await supabaseClient.rpc('start_cat_exam');
+          if (error) throw error;
+          sessionInfo = data;
+        }
+        await loadExamSession(sessionInfo);
+      } catch (error) {
+        console.error('Tidak dapat memulai CAT:', error);
+        alert('Ujian belum dapat dimulai: ' + (error.message || 'Terjadi kesalahan.') + '\n\nPastikan fungsi SQL mesin ujian dan bank soal sudah berhasil dipasang.');
+      } finally {
+        button.disabled = false;
+        button.textContent = oldText;
+      }
+    }
+
+    function renderExamQuestion() {
+      const q = examQuestions[currentQuestionIndex];
+      if (!q) return;
+      const categoryTag = $('questionCategory');
+      categoryTag.textContent = q.category;
+      categoryTag.className = 'tag category-' + q.category.toLowerCase();
+      $('questionSubcategory').textContent = q.subcategory || 'Materi umum';
+      $('questionDifficulty').textContent = (q.difficulty || 'sedang').replace(/^./, x => x.toUpperCase());
+      $('questionNumber').textContent = `Soal ${currentQuestionIndex + 1} dari ${examQuestions.length}`;
+      $('questionText').textContent = q.question_text;
+      const selected = answerSelections.get(q.id);
+      $('optionsList').innerHTML = q.options.map(o => `
+        <button type="button" class="option-button ${selected === o.option_label ? 'selected' : ''}" data-option-label="${escapeHtml(o.option_label)}" ${savingQuestion ? 'disabled' : ''}>
+          <span class="option-letter">${escapeHtml(o.option_label)}</span><span>${escapeHtml(o.option_text)}</span>
+        </button>`).join('');
+      $('saveStatus').textContent = selected ? 'Jawaban tersimpan: pilihan ' + selected : 'Pilih satu jawaban. Jawaban akan disimpan otomatis.';
+      $('saveStatus').className = 'save-status' + (selected ? ' success' : '');
+      $('previousQuestion').disabled = currentQuestionIndex === 0;
+      $('nextQuestion').disabled = currentQuestionIndex === examQuestions.length - 1;
+      $('answeredCounter').textContent = `${answerSelections.size} / ${examQuestions.length} dijawab`;
+      $('examProgressBar').style.width = `${(answerSelections.size / examQuestions.length) * 100}%`;
+      $('questionGrid').innerHTML = examQuestions.map((item, index) => {
+        const isAnswered = answerSelections.has(item.id);
+        return `<button type="button" class="qnav-button ${isAnswered ? 'answered' : ''} ${index === currentQuestionIndex ? 'current' : ''}" data-question-index="${index}" aria-label="Soal ${index + 1}${isAnswered ? ', sudah dijawab' : ', belum dijawab'}">${index + 1}</button>`;
+      }).join('');
+    }
+
+    async function saveExamAnswer(label) {
+      if (!activeExam || savingQuestion) return;
+      const q = examQuestions[currentQuestionIndex];
+      if (!q) return;
+      const previous = answerSelections.get(q.id);
+      savingQuestion = true;
+      $('saveStatus').textContent = 'Menyimpan jawaban…';
+      $('saveStatus').className = 'save-status';
+      document.querySelectorAll('.option-button').forEach(btn => btn.disabled = true);
+      try {
+        const { error } = await supabaseClient.rpc('submit_cat_answer', {
+          p_session_id: activeExam.session_id,
+          p_question_id: q.id,
+          p_option_label: label
+        });
+        if (error) throw error;
+        answerSelections.set(q.id, label);
+        $('saveStatus').textContent = 'Jawaban ' + label + ' berhasil disimpan.';
+        $('saveStatus').className = 'save-status success';
+      } catch (error) {
+        console.error('Gagal menyimpan jawaban:', error);
+        if (previous) answerSelections.set(q.id, previous); else answerSelections.delete(q.id);
+        $('saveStatus').textContent = 'Gagal menyimpan: ' + (error.message || 'Periksa koneksi internet.');
+        $('saveStatus').className = 'save-status error';
+      } finally {
+        savingQuestion = false;
+        renderExamQuestion();
+      }
+    }
+
+    async function finishExam(auto=false) {
+      if (!activeExam || finishingExam) return;
+      const unanswered = examQuestions.length - answerSelections.size;
+      if (!auto && !window.confirm(`Akhiri ujian sekarang?\n\nJawaban tersimpan: ${answerSelections.size} dari ${examQuestions.length}.\nBelum dijawab: ${unanswered}.`)) return;
+      finishingExam = true;
+      stopExamTimer();
+      $('finishExamButton').disabled = true;
+      $('finishExamButton').textContent = 'Menghitung nilai…';
+      try {
+        const { data, error } = await supabaseClient.rpc('finish_cat_exam', { p_session_id: activeExam.session_id });
+        if (error) throw error;
+        lastExamResult = data;
+        await renderExamResult(data, activeExam.session_id);
+        activeExam = null;
+      } catch (error) {
+        console.error('Gagal menyelesaikan ujian:', error);
+        alert('Hasil ujian belum dapat dihitung: ' + (error.message || 'Terjadi kesalahan.'));
+        startExamTimer();
+      } finally {
+        finishingExam = false;
+        $('finishExamButton').disabled = false;
+        $('finishExamButton').textContent = 'Akhiri ujian';
+      }
+    }
+
+    async function renderExamResult(result, sessionId) {
+      $('examView').classList.add('hidden');
+      $('resultView').classList.remove('hidden');
+      $('resultStatus').textContent = result.passed ? 'Semua target tercapai' : 'Belum memenuhi semua target';
+      $('resultStatus').classList.toggle('pass', !!result.passed);
+      $('resultScores').innerHTML = [
+        ['TWK', result.twk_score, 'Target 65'],
+        ['TIU', result.tiu_score, 'Target 80'],
+        ['TKP', result.tkp_score, 'Target 166'],
+        ['TOTAL', result.total_score, 'Jumlah seluruh nilai']
+      ].map(([label, value, hint]) => `<div class="result-score"><span>${label}</span><strong>${Number(value || 0).toFixed(0)}</strong><small>${hint}</small></div>`).join('');
+      $('resultCounts').innerHTML = [
+        `Benar (TWK/TIU): ${Number(result.correct_count || 0)}`,
+        `Salah (TWK/TIU): ${Number(result.wrong_count || 0)}`, 
+        `Tidak dijawab: ${Number(result.unanswered_count || 0)}`,
+        `Durasi: ${formatRemaining(result.duration_seconds || 0)}`
+      ].map(t => `<span class="count-pill">${t}</span>`).join('');
+      $('reviewLoading').classList.remove('hidden');
+      $('reviewList').innerHTML = '';
+      $('publicNav').classList.add('hidden');
+      $('signedOutActions').classList.add('hidden');
+      $('signedInActions').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      try {
+        const { data, error } = await supabaseClient.rpc('get_cat_exam_review', { p_session_id: sessionId });
+        if (error) throw error;
+        const items = data?.questions || [];
+        $('reviewList').innerHTML = items.map((q, index) => renderReviewItem(q, index)).join('');
+        if (!items.length) $('reviewList').textContent = 'Pembahasan belum tersedia untuk sesi ini.';
+      } catch (error) {
+        console.error('Pembahasan gagal dimuat:', error);
+        $('reviewList').innerHTML = `<div class="exam-message error">Nilai sudah tersimpan, tetapi pembahasan belum dapat dimuat: ${escapeHtml(error.message || 'Kesalahan akses.')}. Pastikan SQL 04_cat_exam_review.sql sudah dijalankan.</div>`;
+      } finally {
+        $('reviewLoading').classList.add('hidden');
+      }
+      loadDashboardData();
+    }
+
+    function renderReviewItem(q, index) {
+      const isTKP = q.category === 'TKP';
+      const expected = isTKP ? q.best_label : q.correct_label;
+      const answered = !!q.selected_label;
+      const success = isTKP ? answered && q.selected_label === q.best_label : q.is_correct === true;
+      const state = isTKP ? (success ? 'Memilih skor tertinggi' : 'Skor pilihan ' + (q.score_awarded ?? 0) + '/5') : (success ? 'Benar' : answered ? 'Perlu diperbaiki' : 'Tidak dijawab');
+      const optionHtml = (q.options || []).map(o => {
+        const mine = o.label === q.selected_label;
+        const right = o.label === expected;
+        const classes = ['review-option', right ? 'good' : '', mine && !right ? 'mine' : ''].filter(Boolean).join(' ');
+        const scoreText = isTKP && o.score != null ? ` · Skor ${o.score}/5` : '';
+        const mark = [mine ? 'Jawaban kamu' : '', right ? (isTKP ? 'Skor tertinggi' : 'Jawaban benar') : ''].filter(Boolean).join(' · ');
+        return `<div class="${classes}"><strong>${escapeHtml(o.label)}.</strong>${escapeHtml(o.text)}${scoreText}${mark ? `<div style="font-size:10px;font-weight:850;margin-top:4px">${escapeHtml(mark)}</div>` : ''}</div>`;
+      }).join('');
+      const steps = Array.isArray(q.solution_steps) ? q.solution_steps : [];
+      const stepsHtml = steps.length ? `<div class="review-note"><strong>Langkah penyelesaian</strong><ol style="padding-left:19px;margin:7px 0 0">${steps.map(step => `<li>${escapeHtml(typeof step === 'string' ? step : JSON.stringify(step))}</li>`).join('')}</ol></div>` : '';
+      const formulaHtml = q.formula ? `<div class="review-note"><strong>Rumus</strong><br>${escapeHtml(q.formula)}</div>` : '';
+      const tipHtml = q.quick_tip ? `<div class="review-note"><strong>Tips cepat</strong><br>${escapeHtml(q.quick_tip)}</div>` : '';
+      const explainHtml = q.explanation ? `<div class="review-note"><strong>Pembahasan</strong><br>${escapeHtml(q.explanation)}</div>` : '';
+      const answerLine = isTKP
+        ? `Pilihan kamu: ${answered ? escapeHtml(q.selected_label) : 'Tidak dijawab'} · Nilai pilihan: ${q.score_awarded ?? 0}/5 · Pilihan dengan skor tertinggi: ${escapeHtml(q.best_label || '-')}`
+        : `Pilihan kamu: ${answered ? escapeHtml(q.selected_label) : 'Tidak dijawab'} · Jawaban benar: ${escapeHtml(q.correct_label || '-')}`;
+      return `<details class="review-item"><summary><span>Nomor ${index + 1} · ${escapeHtml(q.category)} · ${escapeHtml(q.subcategory || 'Materi umum')}</span><span>${escapeHtml(state)}</span></summary><div class="review-body"><p class="review-question">${escapeHtml(q.question_text)}</p><div class="review-note">${answerLine}</div><div class="review-options">${optionHtml}</div>${explainHtml}${formulaHtml}${stepsHtml}${tipHtml}</div></details>`;
+    }
+
+    $('startExamButton').addEventListener('click', startOrResumeExam);
+    $('optionsList').addEventListener('click', event => {
+      const button = event.target.closest('[data-option-label]');
+      if (button) saveExamAnswer(button.dataset.optionLabel);
+    });
+    $('questionGrid').addEventListener('click', event => {
+      const button = event.target.closest('[data-question-index]');
+      if (!button || savingQuestion) return;
+      currentQuestionIndex = Number(button.dataset.questionIndex);
+      renderExamQuestion();
+    });
+    $('previousQuestion').addEventListener('click', () => { if (currentQuestionIndex > 0 && !savingQuestion) { currentQuestionIndex--; renderExamQuestion(); } });
+    $('nextQuestion').addEventListener('click', () => { if (currentQuestionIndex < examQuestions.length - 1 && !savingQuestion) { currentQuestionIndex++; renderExamQuestion(); } });
+    $('finishExamButton').addEventListener('click', () => finishExam(false));
+    $('backDashboardButton').addEventListener('click', () => {
+      if (window.confirm('Keluar dari tampilan ujian? Waktu tetap berjalan dan jawaban yang sudah disimpan tidak hilang.')) showDashboardView();
+    });
+    $('resultDashboardButton').addEventListener('click', showDashboardView);
+    $('retryExamButton').addEventListener('click', () => { showDashboardView(); setTimeout(startOrResumeExam, 150); });
+
   </script>
 </body>
 </html>
