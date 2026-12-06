@@ -114,6 +114,41 @@
     }
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
+
+    /* ADMIN QUESTION MANAGER */
+    .admin-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 190px auto auto;gap:9px;align-items:end;margin:16px 0}
+    .admin-toolbar label,.admin-field{display:grid;gap:6px;color:#304967;font-size:12px;font-weight:800}
+    .admin-toolbar input,.admin-toolbar select,.admin-field input,.admin-field select,.admin-field textarea{width:100%;min-height:43px;padding:10px 12px;border:1px solid #d7e1ed;border-radius:10px;background:#fff;color:#172b45;font:inherit;font-size:14px}
+    .admin-field textarea{min-height:90px;resize:vertical;line-height:1.5}
+    .admin-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:14px 0}
+    .admin-stat{background:#f4f7fc;border-radius:12px;padding:12px;text-align:center}
+    .admin-stat strong{display:block;font-size:22px;color:#174b91}
+    .admin-stat span{font-size:11px;color:#65768d;font-weight:750}
+    .admin-question-list{display:grid;gap:10px;margin-top:14px}
+    .admin-question{border:1px solid #e2eaf3;border-radius:13px;padding:14px;background:#fff}
+    .admin-question-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .admin-question-title{font-size:13px;line-height:1.55;font-weight:750;color:#24466f;white-space:pre-wrap;overflow-wrap:anywhere}
+    .admin-question-meta{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+    .admin-tag{border-radius:999px;background:#eef4fc;padding:4px 8px;color:#48617e;font-size:10px;font-weight:800}
+    .admin-tag.off{background:#fff1e8;color:#99521f}
+    .admin-question-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+    .admin-question-actions button{padding:8px 11px;font-size:12px}
+    .admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .admin-field.full{grid-column:1/-1}
+    .admin-options-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .admin-option-field{display:grid;grid-template-columns:34px minmax(0,1fr);gap:7px;align-items:center}
+    .admin-option-field b{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#eef4fc;color:#24466f;font-size:12px}
+    .tkp-score-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+    .tkp-score-grid label{display:grid;gap:5px;text-align:center;color:#516780;font-size:11px;font-weight:800}
+    .tkp-score-grid select{min-width:0;width:100%;padding:8px;border:1px solid #d7e1ed;border-radius:9px;background:#fff}
+    .admin-form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+    .admin-inline-note{padding:11px 12px;background:#f5f8fc;border-radius:10px;color:#64768d;font-size:12px;line-height:1.55;margin:12px 0}
+    .admin-feedback{font-size:13px;padding:10px 12px;border-radius:10px;margin-top:10px;display:none}
+    .admin-feedback.show{display:block}
+    .admin-feedback.error{background:#fff0f0;color:#9b2929}
+    .admin-feedback.success{background:#eaf8ef;color:#17653a}
+    @media(max-width:760px){.admin-toolbar{grid-template-columns:1fr 1fr}.admin-toolbar .btn{width:100%}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-stat:last-child{grid-column:1/-1}.admin-question-top{display:block}.admin-form-grid,.admin-options-grid{grid-template-columns:1fr}.admin-field.full{grid-column:auto}.admin-form-actions .btn{flex:1}}
+
     /* CAT EXAM EXPERIENCE */
     .exam-page{padding:24px 0 54px;min-height:70vh}
     .exam-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
@@ -324,8 +359,93 @@
         <article class="dash-card"><h2>TKP</h2><p>45 soal karakteristik pribadi dengan bobot nilai 1–5.</p></article>
         <article class="dash-card wide"><h2>Perkembangan nilai</h2><p>Rata-rata capaian per kategori dari riwayat simulasi dan latihan yang sudah selesai.</p><div id="progressOverview" class="loading-inline">Menghitung perkembangan nilai…</div></article>
         <article class="dash-card wide"><h2>Riwayat latihan dan ujian</h2><div id="recentResults" class="loading-inline">Memuat riwayat ujian…</div></article>
+        <article class="dash-card wide hidden" id="adminPanelCard"><h2>Panel admin</h2><p>Kelola bank soal TWK, TIU, dan TKP. Kunci jawaban dan pembahasan hanya dapat dibuka oleh akun admin.</p><button class="btn btn-primary" id="openAdminPanelButton" type="button">Buka panel admin →</button></article>
         <article class="dash-card wide"><h2>Profil akun</h2><p id="profileDetails">Email akun akan ditampilkan di sini.</p></article>
       </div>
+    </div>
+  </main>
+
+  <main id="adminView" class="dashboard hidden">
+    <div class="wrap">
+      <div class="dash-head">
+        <div><span class="status-pill">● Akses administrator</span><h1>Panel admin</h1><p>Kelola soal, pilihan, kunci jawaban, dan pembahasan.</p></div>
+        <button class="btn btn-outline" id="adminBackButton" type="button">← Kembali ke dashboard</button>
+      </div>
+      <section class="dash-card">
+        <h2>Ringkasan bank soal</h2>
+        <div id="adminStats" class="admin-stats"><div class="loading-inline">Memuat statistik…</div></div>
+        <div class="admin-toolbar">
+          <label for="adminSearch">Cari soal<input id="adminSearch" type="search" placeholder="Cari teks soal atau submateri"></label>
+          <label for="adminCategoryFilter">Kategori<select id="adminCategoryFilter"><option value="">Semua kategori</option><option value="TWK">TWK</option><option value="TIU">TIU</option><option value="TKP">TKP</option></select></label>
+          <button class="btn btn-outline" id="adminRefreshButton" type="button">Muat ulang</button>
+          <button class="btn btn-primary" id="adminAddQuestionButton" type="button">+ Tambah soal</button>
+        </div>
+        <div id="adminFeedback" class="admin-feedback" role="status"></div>
+      </section>
+
+      <section class="dash-card hidden" id="adminEditorCard" style="margin-top:16px">
+        <div class="dash-head" style="margin-bottom:14px"><div><h2 id="adminEditorTitle">Tambah soal baru</h2><p>Isi soal dan pembahasannya. Soal dapat disimpan sebagai nonaktif terlebih dahulu.</p></div></div>
+        <form id="adminQuestionForm">
+          <div class="admin-form-grid">
+            <label class="admin-field">Kategori
+              <select id="adminFormCategory" required><option value="TWK">TWK</option><option value="TIU">TIU</option><option value="TKP">TKP</option></select>
+            </label>
+            <label class="admin-field">Tingkat kesulitan
+              <select id="adminFormDifficulty"><option value="mudah">Mudah</option><option value="sedang" selected>Sedang</option><option value="sulit">Sulit</option></select>
+            </label>
+            <label class="admin-field full">Submateri
+              <input id="adminFormSubcategory" maxlength="120" placeholder="Contoh: Pancasila, Deret angka, Pelayanan publik">
+            </label>
+            <label class="admin-field full">Teks soal
+              <textarea id="adminFormQuestion" required maxlength="12000" placeholder="Tuliskan pertanyaan lengkap…"></textarea>
+            </label>
+            <div class="admin-field full">
+              <span>Pilihan jawaban (isi minimal 2 pilihan)</span>
+              <div class="admin-options-grid" id="adminOptionsGrid">
+                <label class="admin-option-field"><b>A</b><input id="adminOptionA" maxlength="3000" placeholder="Pilihan A"></label>
+                <label class="admin-option-field"><b>B</b><input id="adminOptionB" maxlength="3000" placeholder="Pilihan B"></label>
+                <label class="admin-option-field"><b>C</b><input id="adminOptionC" maxlength="3000" placeholder="Pilihan C"></label>
+                <label class="admin-option-field"><b>D</b><input id="adminOptionD" maxlength="3000" placeholder="Pilihan D"></label>
+                <label class="admin-option-field"><b>E</b><input id="adminOptionE" maxlength="3000" placeholder="Pilihan E"></label>
+              </div>
+            </div>
+            <label class="admin-field" id="adminCorrectAnswerField">Kunci jawaban
+              <select id="adminCorrectAnswer"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select>
+            </label>
+            <div class="admin-field hidden" id="adminTkpScoresField">
+              <span>Bobot nilai TKP (1–5)</span>
+              <div class="tkp-score-grid">
+                <label>A<select id="adminScoreA"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+                <label>B<select id="adminScoreB"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+                <label>C<select id="adminScoreC"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+                <label>D<select id="adminScoreD"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+                <label>E<select id="adminScoreE"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+              </div>
+            </div>
+            <label class="admin-field full">Pembahasan
+              <textarea id="adminFormExplanation" required maxlength="12000" placeholder="Jelaskan alasan jawaban benar atau penilaian pilihan TKP…"></textarea>
+            </label>
+            <label class="admin-field full">Rumus (opsional)
+              <input id="adminFormFormula" maxlength="3000" placeholder="Contoh: Jarak = Kecepatan × Waktu">
+            </label>
+            <label class="admin-field full">Langkah penyelesaian (satu langkah per baris)
+              <textarea id="adminFormSteps" maxlength="8000" placeholder="Langkah 1…&#10;Langkah 2…&#10;Langkah 3…"></textarea>
+            </label>
+            <label class="admin-field full">Tips cepat (opsional)
+              <textarea id="adminFormTip" maxlength="3000" placeholder="Strategi singkat mengerjakan soal serupa…"></textarea>
+            </label>
+            <label class="admin-field full" style="display:flex;align-items:center;gap:9px"><span><input id="adminFormActive" type="checkbox" checked style="width:17px;min-height:17px"> Aktifkan soal agar dapat muncul dalam ujian baru</span></label>
+          </div>
+          <div class="admin-inline-note">Untuk TWK/TIU, pilih satu kunci A–E. Untuk TKP, atur bobot setiap pilihan dari 1 sampai 5; sistem tidak memperlakukan TKP sebagai benar/salah biasa.</div>
+          <div class="admin-form-actions"><button class="btn btn-primary" id="adminSaveQuestionButton" type="submit">Simpan soal</button><button class="btn btn-outline" id="adminCancelEditorButton" type="button">Batal</button></div>
+        </form>
+      </section>
+
+      <section class="dash-card" style="margin-top:16px">
+        <h2>Bank soal</h2>
+        <p>Gunakan Edit untuk memperbarui soal. Nonaktifkan untuk mengarsipkan soal tanpa menghapus riwayat ujian lama.</p>
+        <div id="adminQuestionList" class="admin-question-list"><div class="loading-inline">Memuat bank soal…</div></div>
+      </section>
     </div>
   </main>
 
@@ -482,11 +602,12 @@
       document.getElementById('navAvatar').textContent = (fullName.trim()[0] || email[0] || 'P').toUpperCase();
       const role = profile && profile.role === 'admin' ? 'Admin' : 'Peserta';
       document.getElementById('roleBadge').textContent = role;
+      document.getElementById('adminPanelCard').classList.toggle('hidden', role !== 'Admin');
       document.getElementById('profileDetails').textContent = 'Nama: ' + fullName + ' · Email: ' + email + ' · Status: ' + role;
       loadDashboardData();
     }
     function hideAllAppViews() {
-      ['publicView','dashboardView','examView','resultView'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['publicView','dashboardView','adminView','examView','resultView'].forEach(id => document.getElementById(id).classList.add('hidden'));
     }
     function showPublic() {
       stopExamTimer();
@@ -1128,7 +1249,253 @@
       return `<details class="review-item"><summary><span>Nomor ${index + 1} · ${escapeHtml(q.category)} · ${escapeHtml(q.subcategory || 'Materi umum')}</span><span>${escapeHtml(state)}</span></summary><div class="review-body"><p class="review-question">${escapeHtml(q.question_text)}</p><div class="review-note">${answerLine}</div><div class="review-options">${optionHtml}</div>${explainHtml}${formulaHtml}${stepsHtml}${tipHtml}</div></details>`;
     }
 
-    $('startExamButton').addEventListener('click', startOrResumeExam);
+
+    // ================= ADMIN QUESTION MANAGER =================
+    let adminQuestionsCache = [];
+    let editingQuestionId = null;
+
+    function showAdminFeedback(message, type='success') {
+      const box = $('adminFeedback');
+      box.textContent = message;
+      box.className = 'admin-feedback show ' + type;
+    }
+
+    function clearAdminFeedback() {
+      const box = $('adminFeedback');
+      box.textContent = '';
+      box.className = 'admin-feedback';
+    }
+
+    function requireAdmin() {
+      if (!currentSession?.user || window.currentProfile?.role !== 'admin') {
+        alert('Akses panel ini hanya tersedia untuk akun admin.');
+        return false;
+      }
+      return true;
+    }
+
+    async function openAdminPanel() {
+      if (!requireAdmin()) return;
+      hideAllAppViews();
+      $('adminView').classList.remove('hidden');
+      $('publicNav').classList.add('hidden');
+      $('signedOutActions').classList.add('hidden');
+      $('signedInActions').classList.remove('hidden');
+      $('adminEditorCard').classList.add('hidden');
+      clearAdminFeedback();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      await loadAdminQuestions();
+    }
+
+    async function loadAdminQuestions() {
+      if (!requireAdmin()) return;
+      $('adminQuestionList').textContent = 'Memuat bank soal…';
+      $('adminStats').innerHTML = '<div class="loading-inline">Memuat statistik…</div>';
+      try {
+        const category = $('adminCategoryFilter').value || null;
+        const search = $('adminSearch').value.trim() || null;
+        const [listResult, statsResult] = await Promise.all([
+          supabaseClient.rpc('admin_list_questions', {
+            p_category: category,
+            p_search: search,
+            p_limit: 200,
+            p_offset: 0
+          }),
+          supabaseClient.rpc('admin_get_question_stats')
+        ]);
+        if (listResult.error) throw listResult.error;
+        if (statsResult.error) throw statsResult.error;
+        adminQuestionsCache = Array.isArray(listResult.data) ? listResult.data : [];
+        const stats = statsResult.data || {};
+        $('adminStats').innerHTML = [
+          ['Total', stats.total], ['Aktif', stats.active], ['Nonaktif', stats.inactive],
+          ['TWK aktif', stats.twk], ['TIU aktif', stats.tiu], ['TKP aktif', stats.tkp]
+        ].map(([label,value]) => `<div class="admin-stat"><strong>${Number(value || 0)}</strong><span>${label}</span></div>`).join('');
+        renderAdminQuestionList();
+      } catch (error) {
+        console.error('Panel admin gagal dimuat:', error);
+        $('adminQuestionList').innerHTML = `<div class="admin-feedback show error">Tidak dapat memuat bank soal: ${escapeHtml(error.message || 'Periksa SQL 06 dan role admin.')}</div>`;
+        $('adminStats').textContent = 'Statistik belum dapat dimuat.';
+      }
+    }
+
+    function renderAdminQuestionList() {
+      if (!adminQuestionsCache.length) {
+        $('adminQuestionList').innerHTML = '<div class="loading-inline">Tidak ada soal yang cocok dengan pencarian ini.</div>';
+        return;
+      }
+      $('adminQuestionList').innerHTML = adminQuestionsCache.map((q, index) => {
+        const activeTag = q.is_active ? '<span class="admin-tag">Aktif</span>' : '<span class="admin-tag off">Nonaktif</span>';
+        const category = `<span class="admin-tag">${escapeHtml(q.category)}</span>`;
+        const difficulty = `<span class="admin-tag">${escapeHtml(q.difficulty || 'sedang')}</span>`;
+        const subcategory = q.subcategory ? `<span class="admin-tag">${escapeHtml(q.subcategory)}</span>` : '';
+        return `<article class="admin-question">
+          <div class="admin-question-top"><div class="admin-question-title">${index + 1}. ${escapeHtml(q.question_text)}</div></div>
+          <div class="admin-question-meta">${category}${difficulty}${subcategory}${activeTag}<span class="admin-tag">${(q.options || []).length} opsi</span></div>
+          <div class="admin-question-actions">
+            <button type="button" class="btn btn-outline" data-admin-edit="${escapeHtml(q.id)}">Edit soal</button>
+            <button type="button" class="btn btn-outline" data-admin-toggle="${escapeHtml(q.id)}" data-active="${q.is_active ? 'true' : 'false'}">${q.is_active ? 'Nonaktifkan' : 'Aktifkan'}</button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function updateAdminAnswerFields() {
+      const isTKP = $('adminFormCategory').value === 'TKP';
+      $('adminCorrectAnswerField').classList.toggle('hidden', isTKP);
+      $('adminTkpScoresField').classList.toggle('hidden', !isTKP);
+    }
+
+    function resetAdminEditor() {
+      editingQuestionId = null;
+      $('adminQuestionForm').reset();
+      ['A','B','C','D','E'].forEach(label => {
+        $('adminOption' + label).value = '';
+      });
+      $('adminFormActive').checked = true;
+      $('adminEditorTitle').textContent = 'Tambah soal baru';
+      $('adminSaveQuestionButton').textContent = 'Simpan soal';
+      updateAdminAnswerFields();
+      $('adminEditorCard').classList.remove('hidden');
+      $('adminEditorCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function editAdminQuestion(questionId) {
+      const q = adminQuestionsCache.find(item => item.id === questionId);
+      if (!q) return;
+      editingQuestionId = q.id;
+      $('adminQuestionForm').reset();
+      $('adminFormCategory').value = q.category;
+      $('adminFormDifficulty').value = q.difficulty || 'sedang';
+      $('adminFormSubcategory').value = q.subcategory || '';
+      $('adminFormQuestion').value = q.question_text || '';
+      ['A','B','C','D','E'].forEach(label => {
+        const option = (q.options || []).find(item => item.label === label);
+        $('adminOption' + label).value = option?.text || '';
+      });
+      if (q.category === 'TKP') {
+        const scores = q.answer_data?.scores || {};
+        ['A','B','C','D','E'].forEach(label => {
+          if (scores[label] != null) $('adminScore' + label).value = String(scores[label]);
+        });
+      } else {
+        $('adminCorrectAnswer').value = q.answer_data?.correct_label || 'A';
+      }
+      $('adminFormExplanation').value = q.explanation || '';
+      $('adminFormFormula').value = q.formula || '';
+      $('adminFormSteps').value = Array.isArray(q.solution_steps) ? q.solution_steps.join('\n') : '';
+      $('adminFormTip').value = q.quick_tip || '';
+      $('adminFormActive').checked = !!q.is_active;
+      $('adminEditorTitle').textContent = 'Edit soal';
+      $('adminSaveQuestionButton').textContent = 'Simpan perubahan';
+      updateAdminAnswerFields();
+      $('adminEditorCard').classList.remove('hidden');
+      $('adminEditorCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function saveAdminQuestion(event) {
+      event.preventDefault();
+      if (!requireAdmin()) return;
+      const category = $('adminFormCategory').value;
+      const options = ['A','B','C','D','E']
+        .map((label, index) => ({ label, text: $('adminOption' + label).value.trim(), order: index + 1 }))
+        .filter(option => option.text.length > 0);
+      if (options.length < 2) {
+        showAdminFeedback('Isi minimal dua pilihan jawaban.', 'error');
+        return;
+      }
+      const explanation = $('adminFormExplanation').value.trim();
+      if (!explanation) {
+        showAdminFeedback('Pembahasan wajib diisi agar peserta dapat belajar dari hasilnya.', 'error');
+        return;
+      }
+      const answerData = category === 'TKP'
+        ? { scores: Object.fromEntries(['A','B','C','D','E'].filter(label => options.some(option => option.label === label)).map(label => [label, Number($('adminScore' + label).value)])) }
+        : { correct_label: $('adminCorrectAnswer').value };
+      if (category !== 'TKP' && !options.some(option => option.label === answerData.correct_label)) {
+        showAdminFeedback('Pilihan kunci jawaban belum diisi.', 'error');
+        return;
+      }
+      const button = $('adminSaveQuestionButton');
+      button.disabled = true;
+      button.textContent = 'Menyimpan…';
+      try {
+        const { data, error } = await supabaseClient.rpc('admin_save_question', {
+          p_category: category,
+          p_question_text: $('adminFormQuestion').value.trim(),
+          p_options: options,
+          p_answer_data: answerData,
+          p_explanation: explanation,
+          p_subcategory: $('adminFormSubcategory').value.trim() || null,
+          p_difficulty: $('adminFormDifficulty').value,
+          p_formula: $('adminFormFormula').value.trim() || null,
+          p_solution_steps: $('adminFormSteps').value.split('\n').map(line => line.trim()).filter(Boolean),
+          p_quick_tip: $('adminFormTip').value.trim() || null,
+          p_question_id: editingQuestionId,
+          p_is_active: $('adminFormActive').checked
+        });
+        if (error) throw error;
+        const wasEditing = !!editingQuestionId;
+        $('adminEditorCard').classList.add('hidden');
+        clearAdminFeedback();
+        showAdminFeedback(wasEditing ? 'Perubahan soal berhasil disimpan.' : 'Soal baru berhasil ditambahkan.', 'success');
+        resetAdminEditorAfterSave();
+        await loadAdminQuestions();
+      } catch (error) {
+        console.error('Gagal menyimpan soal admin:', error);
+        showAdminFeedback('Gagal menyimpan soal: ' + (error.message || 'Periksa fungsi admin_save_question.'), 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Simpan soal';
+      }
+    }
+
+    function resetAdminEditorAfterSave() {
+      editingQuestionId = null;
+      $('adminQuestionForm').reset();
+      ['A','B','C','D','E'].forEach(label => $('adminOption' + label).value = '');
+      $('adminFormActive').checked = true;
+      $('adminEditorTitle').textContent = 'Tambah soal baru';
+      $('adminSaveQuestionButton').textContent = 'Simpan soal';
+      updateAdminAnswerFields();
+    }
+
+    async function toggleAdminQuestion(questionId, currentlyActive) {
+      if (!requireAdmin()) return;
+      const action = currentlyActive ? 'menonaktifkan' : 'mengaktifkan';
+      if (!window.confirm(`Yakin ingin ${action} soal ini?`)) return;
+      try {
+        const { error } = await supabaseClient.rpc('admin_set_question_active', {
+          p_question_id: questionId,
+          p_is_active: !currentlyActive
+        });
+        if (error) throw error;
+        showAdminFeedback(currentlyActive ? 'Soal berhasil diarsipkan (nonaktif).' : 'Soal berhasil diaktifkan.', 'success');
+        await loadAdminQuestions();
+      } catch (error) {
+        showAdminFeedback('Status soal gagal diubah: ' + (error.message || 'Periksa hak akses admin.'), 'error');
+      }
+    }
+
+    $('openAdminPanelButton').addEventListener('click', openAdminPanel);
+    $('adminBackButton').addEventListener('click', showDashboardView);
+    $('adminAddQuestionButton').addEventListener('click', () => { clearAdminFeedback(); resetAdminEditor(); });
+    $('adminCancelEditorButton').addEventListener('click', () => $('adminEditorCard').classList.add('hidden'));
+    $('adminRefreshButton').addEventListener('click', loadAdminQuestions);
+    $('adminCategoryFilter').addEventListener('change', loadAdminQuestions);
+    $('adminQuestionForm').addEventListener('submit', saveAdminQuestion);
+    $('adminFormCategory').addEventListener('change', updateAdminAnswerFields);
+    $('adminQuestionList').addEventListener('click', event => {
+      const editButton = event.target.closest('[data-admin-edit]');
+      const toggleButton = event.target.closest('[data-admin-toggle]');
+      if (editButton) editAdminQuestion(editButton.dataset.adminEdit);
+      if (toggleButton) toggleAdminQuestion(toggleButton.dataset.adminToggle, toggleButton.dataset.active === 'true');
+    });
+    $('adminSearch').addEventListener('keydown', event => {
+      if (event.key === 'Enter') loadAdminQuestions();
+    });
+
+        $('startExamButton').addEventListener('click', startOrResumeExam);
     $('startPracticeButton').addEventListener('click', startOrResumePractice);
     $('practiceCategory').addEventListener('change', updatePracticeCountOptions);
     updatePracticeCountOptions();
